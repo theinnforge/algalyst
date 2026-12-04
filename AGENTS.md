@@ -1,0 +1,36 @@
+# Agent instructions
+
+## Start here
+
+- Read this file before changing the repository. These instructions apply throughout it; also follow any applicable nested instructions.
+- Treat [algalyst-plan.md](algalyst-plan.md) as the product and architecture specification. Read the sections relevant to the task, not the entire plan by default.
+- Follow the user's current instructions. If a task conflicts with the agreed product plan or these guides, surface the conflict and clarify material changes rather than silently changing scope.
+- Inspect existing code, configuration, and the working tree first. Preserve unrelated work and never overwrite another contributor's changes.
+
+## Load only what the task needs
+
+The supporting guides live in [docs/ai/](docs/ai/). Read the applicable guides before acting; do not load every guide automatically.
+
+| Task | Guide |
+|---|---|
+| Write or refactor code | [Coding standards](docs/ai/standards.md) |
+| Add modules, change dependencies, APIs, or persistence | [Architecture](docs/ai/architecture.md) |
+| Plan and complete development work | [Development workflow](docs/ai/workflow.md) |
+| Configure checks, test behavior, or verify completion | [Quality](docs/ai/quality.md) |
+| Implement, debug, simplify, or review | Relevant procedure in [Playbooks](docs/ai/playbooks.md) |
+
+## Always apply
+
+- Build the smallest readable solution that satisfies the requirements. Minimal code means less unnecessary complexity, not fewer lines at any cost.
+- Respect module boundaries and the agreed stack. Apply SOLID and object-oriented design where they improve the design; do not create abstractions just to name a pattern.
+- Enforce permissions on the server, including business/property scope. Protect credentials, identity documents, and personal data.
+- Keep changes focused. Do not add dependencies, suppress checks, or restructure unrelated code without a concrete need.
+- Verify changed behavior with relevant checks and meaningful tests. Never claim a command passed unless it actually ran successfully.
+- Complete routine authorized work independently. Ask about unresolved requirements, major design departures, or destructive actions; do not add approval stops to every SDLC stage.
+- Finish with what changed, verification results, and any remaining limitations. Never include secrets in reports.
+
+## Current repository stage
+
+The repository currently contains planning documentation, not app scaffolding. Do not invent existing scripts or tooling. During initial implementation, establish reproducible formatting, lint/static analysis, type, build, and test checks as described in the quality guide.
+
+For agents that do not automatically discover this file, explicitly include “Read AGENTS.md before working” in the task prompt. These Markdown guides provide instructions; configured tools and CI enforce measurable checks.
