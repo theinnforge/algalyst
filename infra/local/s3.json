@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "algalyst-local",
+      "credentials": [
+        {
+          "accessKey": "algalyst-local",
+          "secretKey": "synthetic-local-object-storage"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

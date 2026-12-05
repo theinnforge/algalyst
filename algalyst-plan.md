@@ -979,7 +979,7 @@ Use a preview-and-confirm import process with row-level errors and duplicate det
 - React with TypeScript for responsive web.
 - React Native with TypeScript for Android.
 - Spring Boot modular monolith.
-- Java 21 as the implementation baseline.
+- Java 27 as the current implementation baseline, following the latest-stable version policy agreed on 2026-12-05; exact patch versions are recorded with the toolchain.
 - PostgreSQL for transactional records.
 - MongoDB for published flexible content documents.
 - Private object storage for documents and backups.
@@ -987,7 +987,7 @@ Use a preview-and-confirm import process with row-level errors and duplicate det
 - HTTPS reverse proxy.
 - REST APIs documented with OpenAPI.
 - SQL migrations managed through Flyway.
-- Supported compatible dependency versions pinned at implementation.
+- Use the latest stable technologies and dependencies when introduced or updated, including non-LTS releases; verify compatibility and pin exact versions, wrappers and lockfiles. Exclude previews and floating latest image tags. Keep framework-managed dependencies aligned with their selected BOM and surface material compatibility conflicts.
 
 ### Backend modules
 

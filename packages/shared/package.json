@@ -1,0 +1,14 @@
+{
+  "name": "@algalyst/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json",
+    "build": "tsc --project tsconfig.json --noEmit false --declaration --outDir dist",
+    "test": "node src/index.test.mjs"
+  }
+}

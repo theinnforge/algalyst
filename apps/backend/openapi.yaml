@@ -1,0 +1,23 @@
+openapi: 3.2.0
+info:
+  title: Algalyst API
+  version: 0.1.0
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: Application liveness without external dependencies
+      security: []
+      responses:
+        '200':
+          description: Application is running. No dependency or configuration details.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [UP]

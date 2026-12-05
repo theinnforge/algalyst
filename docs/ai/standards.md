@@ -23,7 +23,7 @@ Read when writing or refactoring code. The goal is understandable, maintainable 
 ## Language and runtime practices
 
 - Use explicit domain types and strict TypeScript checking. Avoid unchecked casts, non-null assertions, and `any` unless a justified boundary requires them and validates incoming data.
-- Follow idiomatic Java 21 and Spring conventions. Use constructor injection; avoid mutable global state and hidden dependencies.
+- Follow idiomatic Java and Spring conventions for the currently pinned versions. Use constructor injection; avoid mutable global state and hidden dependencies.
 - Validate untrusted inputs at boundaries. Keep authoritative business validation on the server even when clients validate for usability.
 - Handle expected failures explicitly. Do not swallow exceptions or expose stack traces or sensitive values to users.
 - Use structured, redacted logging with request context. Never log OTPs, tokens, identity documents, or plaintext credentials.

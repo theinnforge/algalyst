@@ -1,0 +1,8 @@
+node_modules/
+**/dist/
+**/target/
+coverage/
+**/*.java
+**/*.xml
+**/mvnw
+**/*.cmd
