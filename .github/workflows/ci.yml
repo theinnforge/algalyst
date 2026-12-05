@@ -1,0 +1,96 @@
+name: Foundation checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: npm install --global npm@12.2.3
+      - run: npm ci
+      - run: npm run check
+      - run: npm run verify:gates
+
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: oracle
+          # Resolve Oracle's download by major; enforce the exact patch below.
+          java-version: '27'
+          check-latest: true
+          cache: maven
+      - name: Verify pinned Java release
+        shell: bash
+        run: |
+          expected_java=$(tr -d '\r\n' < .java-version)
+          installed_java=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.version = //p' | tr -d '\r')
+          if [[ "$installed_java" != "$expected_java" ]]; then
+            echo "::error::Expected Java $expected_java from .java-version; installed $installed_java"
+            exit 1
+          fi
+          java -version
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: ./apps/backend/mvnw --batch-mode verify
+      - run: node scripts/verify-gates.mjs --backend
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: oracle
+          # Resolve Oracle's download by major; enforce the exact patch below.
+          java-version: '27'
+          check-latest: true
+          cache: maven
+      - name: Verify pinned Java release
+        shell: bash
+        run: |
+          expected_java=$(tr -d '\r\n' < .java-version)
+          installed_java=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^[[:space:]]*java.version = //p' | tr -d '\r')
+          if [[ "$installed_java" != "$expected_java" ]]; then
+            echo "::error::Expected Java $expected_java from .java-version; installed $installed_java"
+            exit 1
+          fi
+          java -version
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: npm install --global npm@12.2.3
+      - run: npm ci
+      - run: ./apps/backend/mvnw --batch-mode verify
+      - run: python3 scripts/smoke-infra.py
+      - name: Start backend and Vite, then verify the proxy
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar apps/backend/target/algalyst-0.1.0-SNAPSHOT.jar > /tmp/algalyst-backend.log 2>&1 &
+          backend_pid=$!
+          npm run dev > /tmp/algalyst-web.log 2>&1 &
+          web_pid=$!
+          trap 'kill "$backend_pid" "$web_pid" 2>/dev/null || true' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/api/v1/health
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5173/
+          npm run smoke:web
+      - name: Stop local containers
+        if: always()
+        run: docker compose down

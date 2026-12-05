@@ -9,9 +9,9 @@ The [product specification](../../algalyst-plan.md) defines behavior and the [AI
 Use this prompt, replacing the phase ID:
 
 ```text
-Read AGENTS.md before working. Implement phase P01 using
+Read AGENTS.md before working. Implement phase P02 using
 docs/implementation/README.md, docs/implementation/status.md,
-docs/implementation/roadmap.md and docs/implementation/phases/P01.md.
+docs/implementation/roadmap.md and docs/implementation/phases/P02.md.
 Read its predecessor report and only relevant specification sections,
 standards and code. Inspect the working tree and preserve unrelated changes.
 Use TDD for testable behavior where practical. Complete the phase's acceptance
@@ -22,7 +22,7 @@ phase brief using the completion cleanup rules. Keep partial/blocked briefs.
 Stop at the phase boundary; do not start the next phase automatically.
 ```
 
-Replace both occurrences of P01. For continuation, name the partial phase and its latest report. Starting a session does not authorize production deployment, external messaging or billable provisioning.
+Replace both occurrences of P02. For continuation, name the partial phase and its latest report. Starting a session does not authorize production deployment, external messaging or billable provisioning.
 
 ## Execution contract
 
@@ -55,7 +55,7 @@ Apply this sequence only after **all** phase acceptance criteria and required ve
 
 If interrupted, use the saved report and working tree to finish cleanup without losing evidence. If evidence is incomplete, retain the brief, or restore it from available source history if it was removed prematurely, and report the phase as partial. Record new failures in an amendment rather than rewriting successful historical observations.
 
-The completion report becomes the permanent phase handoff; repository code and actual checks remain the evidence of implementation. Reports are never deleted as part of this cleanup. File deletion is housekeeping; targeted reading remains the context-saving mechanism.
+The completion report becomes the permanent phase handoff; repository code and actual checks remain the evidence of implementation. Reports are never deleted as part of routine completion cleanup. When the user explicitly requests consolidation, preserve the full reports as historical sections in one phase report, redirect all links to their new sections, validate preserved evidence and links, then remove only the superseded report files. P01 follows this exception in `reports/P01.md`. File deletion is housekeeping; targeted reading remains the context-saving mechanism.
 
 ## Keep context and reports small
 
@@ -70,11 +70,11 @@ The completion report becomes the permanent phase handoff; repository code and a
 
 Roadmap states: **not started**, **in progress**, **partial**, **blocked**, **complete**. Use **ready for authorized rollout** only as a P60 report outcome when the user has not authorized live rollout; leave actual launch evidence pending. A required external dependency may block completion; continue independent work within the same phase and report what is actually verified. Sandbox tests never establish live provider approval or real recipient delivery.
 
-Name reports `reports/P01-attempt-01.md`, incrementing the attempt for continuations. Copy the [template](report-template.md) only when reporting real implementation work. Link the latest attempt in the roadmap; reports link their previous attempt where applicable. Do not commit automatically just to populate an evidence field; record the commit if available, otherwise precise changed paths and working-tree context.
+Name reports `reports/PXX-attempt-NN.md`, incrementing the attempt for continuations. Copy the [template](report-template.md) only when reporting real implementation work. Link the latest attempt in the roadmap; reports link their previous attempt where applicable. Do not commit automatically just to populate an evidence field; record the commit if available, otherwise precise changed paths and working-tree context.
 
 Keep each completed phase’s original acceptance baseline in its completion report even if later amendments change current behavior. The roadmap must keep that completion record reachable. See [completion cleanup](#completion-cleanup) for deleting briefs without breaking handoffs.
 
-The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. This documentation-only setup has no phase completion report because no implementation phase has run.
+The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. P01 has a verified [completion report](reports/P01.md); its earlier attempt history is preserved in that same file. All subsequent phases are not started.
 
 ## Optional GitHub tracking
 

@@ -1,0 +1,34 @@
+{
+  "name": "algalyst",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": "26.14.0",
+    "npm": "12.2.3"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @algalyst/web",
+    "format": "prettier --write --ignore-unknown package.json tsconfig.base.json .prettierrc.json .oxlintrc.json compose.yaml apps packages scripts infra .github",
+    "format:check": "prettier --check --ignore-unknown package.json tsconfig.base.json .prettierrc.json .oxlintrc.json compose.yaml apps packages scripts infra .github",
+    "lint": "oxlint --deny-warnings apps/web packages/shared scripts",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm test",
+    "versions:check": "node scripts/check-latest.mjs",
+    "smoke:web": "node scripts/smoke-web.mjs",
+    "verify:gates": "node scripts/verify-gates.mjs",
+    "verify:wrapper": "node scripts/verify-wrapper.mjs"
+  },
+  "devDependencies": {
+    "oxlint": "1.96.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  }
+}

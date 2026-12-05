@@ -4,7 +4,7 @@ Read when configuring checks, testing changes, or verifying completion. Product 
 
 ## Required during initial app setup
 
-- Select compatible, pinned tooling for Java 21, web TypeScript, and React Native. Commit the appropriate dependency lockfiles and build wrappers.
+- Select the latest stable compatible tooling for the approved Java baseline, web TypeScript, and React Native; use the version policy in AGENTS.md. Commit the appropriate dependency lockfiles and build wrappers.
 - Configure consistent formatters, lint/static analysis, strict TypeScript checks, builds, and test runners for the applicable projects.
 - Document exact local commands alongside the project setup. Expose reproducible check commands that also run in CI; do not describe nonexistent scripts as working commands.
 - Configure CI on pull requests and main-branch updates. Required checks must fail on formatting violations, lint/static analysis violations, type errors, build failures, and test failures. Add relevant checks as each project is introduced.

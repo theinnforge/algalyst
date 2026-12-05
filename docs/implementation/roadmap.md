@@ -2,7 +2,7 @@
 
 [Execution contract](README.md#execution-contract) · [Current status](status.md) · [Requirement coverage](coverage.md)
 
-All phases are **not started**. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
+P01 is **complete**; all subsequent phases are **not started**. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
 
 External readiness is tracked in [status](status.md#external-dependencies) from the foundation milestone. Live approvals must be obtained before their applicable gates; no production action is implied by this roadmap.
 
@@ -10,8 +10,8 @@ External readiness is tracked in [status](status.md#external-dependencies) from 
 
 | Phase | Outcome | Requires | State | Latest report |
 |---|---|---|---|---|
-| [P01](phases/P01.md) | Backend and web toolchain | None | not started | — |
-| [P02](phases/P02.md) | Android and shared-package toolchain | [P01](phases/P01.md) | not started | — |
+| [P01](reports/P01.md) | Backend and web toolchain | None | complete | [Completion report](reports/P01.md) |
+| [P02](phases/P02.md) | Android and shared-package toolchain | [P01](reports/P01.md) | not started | — |
 | [P03](phases/P03.md) | Persistence, API and audit foundations | [P02](phases/P02.md) | not started | — |
 | [P04](phases/P04.md) | OTP identity and sessions — backend and web | [P03](phases/P03.md) | not started | — |
 | [P05](phases/P05.md) | OTP identity and sessions — Android | [P04](phases/P04.md) | not started | — |
