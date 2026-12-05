@@ -34,3 +34,11 @@ The supporting guides live in [docs/ai/](docs/ai/). Read the applicable guides b
 The repository currently contains planning documentation, not app scaffolding. Do not invent existing scripts or tooling. During initial implementation, establish reproducible formatting, lint/static analysis, type, build, and test checks as described in the quality guide.
 
 For agents that do not automatically discover this file, explicitly include “Read AGENTS.md before working” in the task prompt. These Markdown guides provide instructions; configured tools and CI enforce measurable checks.
+
+## Phased implementation
+
+- For planned implementation work, start with [current status](docs/implementation/status.md), the assigned [phase brief](docs/implementation/roadmap.md), and the [execution contract](docs/implementation/README.md#execution-contract).
+- Read the preceding phase report and only the relevant specification sections/guides; do not load all earlier reports or all phase briefs.
+- Use TDD for testable behavior where practical. Finish the assigned phase with actual verification evidence, a phase report and roadmap/status updates; do not automatically start the next phase.
+- After every required AC/check passes, preserve the full outcome, AC text/IDs and verification baseline in the completion report, redirect all brief references, then delete only that completed phase brief under the [cleanup rules](docs/implementation/README.md#completion-cleanup). Retain every phase report and all partial/blocked/future briefs; validate links before marking complete.
+- Phase briefs are plans, not evidence. Preserve partial/blocker details and never mark unavailable required verification as passed. Update the repository-stage note when scaffolding is actually introduced.
