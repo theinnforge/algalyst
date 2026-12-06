@@ -54,7 +54,11 @@ try {
     await cp(join(repository, path), join(scratch, path), {
       recursive: true,
       filter: (source) =>
-        !/(?:^|[/\\])(?:node_modules|target|dist)(?:[/\\]|$)/.test(source),
+        !/(?:^|[/\\])(?:node_modules|target|dist|\.expo|\.gradle|build)(?:[/\\]|$)/.test(
+          source,
+        ) &&
+        !source.startsWith(join(repository, 'apps/android/android')) &&
+        !source.startsWith(join(repository, 'apps/android/ios')),
     });
   }
   await symlink(
@@ -127,6 +131,18 @@ try {
           'apps/web/src/main.tsx',
           (s) => `import './missing-build-input';\n${s}`,
           `${npmCommand} run build`,
+        ],
+        [
+          'Android application types',
+          'apps/android/App.tsx',
+          (s) => `${s}\nexport const invalidAndroidType: string = 123;\n`,
+          `${npmCommand} run typecheck --workspace @algalyst/android`,
+        ],
+        [
+          'Android strict null checking',
+          'apps/android/App.tsx',
+          (s) => `${s}\nexport const invalidAndroidNull: string = null;\n`,
+          `${npmCommand} run typecheck --workspace @algalyst/android`,
         ],
         [
           'tests',

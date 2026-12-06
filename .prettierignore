@@ -6,3 +6,6 @@ coverage/
 **/*.xml
 **/mvnw
 **/*.cmd
+apps/android/.expo/
+apps/android/android/
+apps/android/ios/

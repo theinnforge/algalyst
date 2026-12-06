@@ -32,7 +32,11 @@ The supporting guides live in [docs/ai/](docs/ai/). Read the applicable guides b
 
 ## Current repository stage
 
-P01 backend/web toolchain is complete, with local checks, fault demonstrations, container persistence/privacy, wrapper recovery, all CI jobs and browser recovery verified. Read the [completion report](docs/implementation/reports/P01.md), [current status](docs/implementation/status.md) and [developer setup](docs/development.md). P02 is next and has not started; no business features exist yet.
+P01 backend/web toolchain is complete, with local checks, fault demonstrations, container persistence/privacy, wrapper recovery, all CI jobs and browser recovery verified. Read the [completion report](docs/implementation/reports/P01.md), [current status](docs/implementation/status.md) and [developer setup](docs/development.md). P02 Expo Android scaffolding is present but partial; read its [consolidated report](docs/implementation/reports/P02.md) and [Android setup](docs/android.md). Finish its missing dependency/native/device checks before P03. After P02, complete backend/web phases through P55 before the deferred Android feature phases, following the roadmap prerequisites rather than numeric order. No business features exist yet.
+
+Native Android uses the Expo template’s Gradle 9.4.1 and its own supported JDK, selected in `apps/android/native-toolchain.json`. User-requested local reuse accepts the installed Oracle 21.0.2; CI remains pinned to Oracle 26.0.2.1. Backend Java remains 27 via `.java-version`. Do not force the backend runtime onto Android by upgrading Gradle/Kotlin independently of Expo. See [native setup](docs/android.md#install-the-android-build-jdk-once-on-windows); Windows native lint/unit-test task/debug build passed with local Java 21.0.2; native fault, device and hosted CI verification remain pending.
+
+Android compiler policy, explicitly approved 2026-12-06: use Expo’s baseline with `skipLibCheck: true` for declaration files, while preserving strict application-source checking and the Android source-type/strict-null failure gates. See the [P02 amendment](docs/implementation/reports/P02.md#amendment--approved-expo-compiler-baseline-2026-12-06). This exception is scoped to Android.
 
 For agents that do not automatically discover this file, explicitly include “Read AGENTS.md before working” in the task prompt. These Markdown guides provide instructions; configured tools and CI enforce measurable checks.
 

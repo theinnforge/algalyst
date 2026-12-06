@@ -5,6 +5,7 @@ const root = new URL('../', import.meta.url);
 const paths = [
   'package.json',
   'apps/web/package.json',
+  'apps/android/package.json',
   'packages/shared/package.json',
 ];
 const manifests = await Promise.all(

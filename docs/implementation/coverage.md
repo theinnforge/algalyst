@@ -2,7 +2,7 @@
 
 [Roadmap](roadmap.md) · [Specification](../../algalyst-plan.md)
 
-This is an ownership index, not test evidence. Unfinished phase owners link to briefs; after completion, redirect their links to the preserved completion report without changing requirement ownership. See [completion cleanup](README.md#completion-cleanup). Phase reports record results and actual test entry points. For feature pairs, the listed backend/web owner establishes the behavior and the immediately following Android phase verifies native parity; both are required. Foundations and release phases are single phases.
+This is an ownership index, not test evidence. Unfinished phase owners link to briefs; after completion, redirect their links to the preserved completion report without changing requirement ownership. See [completion cleanup](README.md#completion-cleanup). Phase reports record results and actual test entry points. For feature pairs, the listed backend/web owner establishes the behavior and the corresponding deferred Android phase verifies native parity after the backend/web track; both are required before P57. Execution prerequisites follow the roadmap rather than numeric adjacency. Foundations and release phases are single phases.
 
 ## Product and cross-cutting requirements
 

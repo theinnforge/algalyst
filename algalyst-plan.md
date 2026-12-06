@@ -977,9 +977,9 @@ Use a preview-and-confirm import process with row-level errors and duplicate det
 ### Stack
 
 - React with TypeScript for responsive web.
-- React Native with TypeScript for Android.
+- React Native with TypeScript for Android, using Expo development builds and Continuous Native Generation (agreed 2026-12-06). P02 owns setup; subsequent feature implementation follows the backend/web-first sequence in the implementation roadmap.
 - Spring Boot modular monolith.
-- Java 27 as the current implementation baseline, following the latest-stable version policy agreed on 2026-12-05; exact patch versions are recorded with the toolchain.
+- Java 27 as the current backend implementation baseline, following the latest-stable version policy agreed on 2026-12-05; exact patch versions are recorded with the toolchain. Android’s native build JDK follows the compatible pinned Expo toolchain separately.
 - PostgreSQL for transactional records.
 - MongoDB for published flexible content documents.
 - Private object storage for documents and backups.

@@ -50,6 +50,54 @@ jobs:
       - run: ./apps/backend/mvnw --batch-mode verify
       - run: node scripts/verify-gates.mjs --backend
 
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      APP_ENV: development
+      ANDROID_API_URL: http://127.0.0.1:8080
+      # One representative device ABI; distribution builds retain all targets.
+      ANDROID_CI_SINGLE_ABI: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: npm install --global npm@12.2.3
+      - run: npm ci
+      - name: Install pinned Android JDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          android_java_release=$(node -p "require('./apps/android/native-toolchain.json').javaVersion")
+          android_java_sha256=$(node -p "require('./apps/android/native-toolchain.json').javaLinuxX64Sha256")
+          android_java_major="${android_java_release%%.*}"
+          android_java_archive="$RUNNER_TEMP/algalyst-android-jdk.tar.gz"
+          android_java_home="$RUNNER_TEMP/algalyst-android-jdk"
+          curl --fail --location --retry 5 --retry-connrefused --max-time 300 \
+            --output "$android_java_archive" \
+            "https://download.oracle.com/java/$android_java_major/archive/jdk-${android_java_release}_linux-x64_bin.tar.gz"
+          printf '%s  %s\n' "$android_java_sha256" "$android_java_archive" | sha256sum --check
+          mkdir -p "$android_java_home"
+          tar -xzf "$android_java_archive" -C "$android_java_home" --strip-components=1
+          echo "ANDROID_JAVA_HOME=$android_java_home" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=$android_java_home" >> "$GITHUB_ENV"
+          echo "$android_java_home/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.0" "build-tools;37.0.0" \
+            "ndk;27.1.12297006" "cmake;3.31.6" "platform-tools"
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck --workspace @algalyst/android
+      - run: npm test --workspace @algalyst/android
+      - run: npm run build --workspace @algalyst/android
+      - run: npm run check:android:native
+      - run: npm run verify:android:gates
+
   integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

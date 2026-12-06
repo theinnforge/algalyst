@@ -1,0 +1,14 @@
+{
+  "template": "expo-template-bare-minimum@58.0.37",
+  "gradle": "9.4.1",
+  "javaVersion": "26.0.2.1",
+  "additionalJavaVersions": ["21.0.2"],
+  "javaLinuxX64Sha256": "30410726d866e16154571879785a44736009bc34e409cb66473b6e797d883df7",
+  "downloadTimeoutMs": 120000,
+  "minSdk": 24,
+  "compileSdk": 37,
+  "targetSdk": 36,
+  "buildTools": "37.0.0",
+  "ndk": "27.1.12297006",
+  "cmake": "3.31.6"
+}
