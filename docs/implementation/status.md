@@ -2,16 +2,18 @@
 
 [Roadmap](roadmap.md) · [Execution contract](README.md#execution-contract)
 
-- **Stage:** P01 — Backend and web toolchain is complete; no business features exist.
-- **Active phase:** none. Next eligible: [P02 — Android and shared-package toolchain](phases/P02.md), not started.
-- **Completion record:** [P01 consolidated report](reports/P01.md) preserves the full acceptance/verification baseline, evidence and interfaces. Its historical sections preserve failures and successful reruns.
-- **Verified:** clean dependency installation; web/shared formatting, lint, types, builds and nine tests; backend verification; real container persistence/privacy and Vite/backend smoke; all web/backend fault demonstrations; Windows wrapper failed-download cleanup/retry; browser failure/restart/Try again recovery.
-- **CI:** user confirmed all Foundation checks jobs passed at `f230e3d9fd2da660f92b68accc006071501c8604`. PR/main triggers are configured; the passing PR run is user-reported evidence without a supplied run URL.
-- **Latest CI follow-up:** a subsequent integration run failed downloading the wrapper JAR with HTTP 429. Bounded retries/nonempty-download validation are implemented and controlled launcher checks passed; real CI rerun against the fix is pending. See the [P01 amendment](reports/P01.md#amendment--ci-wrapper-download-http-429-2026-12-05).
-- **Entry points:** [developer setup](../development.md), [troubleshooting](../troubleshooting.md), `apps/backend`, `apps/web`, `packages/shared`, `compose.yaml` and `.github/workflows/ci.yml`.
-- **Decisions:** latest stable compatible releases, exact pins/lockfiles, no previews/floating images; Java baseline 27 with an exact installed-release CI guard.
-- **Cleanup:** P01's brief was replaced by its completion record; references, full baseline and report history and all future briefs were validated. P02 was not started.
-- **Agent limitations:** WSL cannot execute the required Java/Docker/native Windows toolchain; user-hosted results are identified explicitly. Nothing staged, committed, pushed or merged by the agent.
+- **Stage:** P01 complete; P02 Expo Android scaffolding is implemented but **partial**. No business features exist.
+- **Active phase:** [P02 — Android and shared-package toolchain](phases/P02.md). Resume its [attempt 01](reports/P02-attempt-01.md) and [Android setup](../android.md); P03 remains ineligible until required P02 verification passes.
+- **Implemented:** Expo development client, npm workspace, shared health validation, safe connectivity/retry UI, isolated public environment/app/deep-link configuration, pinned native template/toolchain, Android checks and native build-fault CI gate.
+- **Verified here:** 21 Android configuration/network/wrapper/JDK/SDK/process-launch unit tests and two existing shared tests on the agent's Node 22 with type stripping; formatting/syntax/link outcomes are in the attempt report. These do not prove native/device behavior or the selected Node 26 toolchain.
+- **Latest native work:** user-hosted Windows `npm.cmd run check:android:native` passed with Oracle 21.0.2 and Gradle 9.4.1: Android lint, native unit-test task and debug APK build; 15m 27s, 579 actionable tasks (547 executed, 32 up-to-date). The Windows batch launcher now avoids deprecated shell-with-arguments spawning; the disposable baseline subsequently built successfully through that launcher. The user reports the native fault gate passed (final diagnostic not pasted).
+- **Phone evidence:** user confirmed Expo Go launch, browser health `UP`, app connection and stop-backend/reload/failure/restart/Try again recovery. The saved endpoint and daily procedure are in [local setup](../development.md#run-expo-go-on-your-phone). Development/test routing isolation is also user-verified (9080 failure/success/failure, then restored 8080 connection). Custom native/device acceptance is deferred by user decision to P57 after the app is fully built.
+- **Latest root verification:** user reports `npm.cmd ci` and `npm.cmd run check` both passed on Windows: clean dependency installation, formatting/lint, all workspace types/builds/Metro export/tests. Expo `install --check` also reports “Dependencies are up to date”.
+- **Latest source gates:** user supplied `Web/shared gate verification passed`, including rejection of Android application-type and strict-null faults.
+- **Pending:** hosted CI and final completion report/cleanup. Custom-native device/package/deep-link/network-policy verification is deferred to P57 and no longer blocks P02 closure. Windows native dependencies cannot run in this Linux shell; Windows interop is unavailable.
+- **Sequence:** finish P02 setup, complete backend/web features through P55, then deferred Android feature phases, then P57–P60. Follow roadmap prerequisites, not numeric adjacency. Expo setup stays in P02.
+- **P01 evidence:** [completion report](reports/P01.md). Its [wrapper HTTP 429 amendment](reports/P01.md#amendment--ci-wrapper-download-http-429-2026-12-05) still needs a hosted rerun against the fix; earlier passing CI remains historical evidence.
+- **Cleanup:** P02 brief retained and linked; no completion cleanup, commits, pushes or deployment performed.
 
 ## External dependencies
 
@@ -19,7 +21,7 @@ P01 Java/Node/container tooling and package access are verified in the completio
 
 | Dependency                                                                             | Needed by                                               |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Android dependency compatibility, SDK/native JDK tooling and emulator/device access    | P02                                                     |
+| Expo dependency/native compatibility, SDK/JDK tooling and physical-device verification    | P02                                                     |
 | SMS/WhatsApp provider choice and test credentials; live sender/templates               | Authentication, messaging; live approval before release |
 | AWS eligibility/paid-plan readiness, region, budget, domain/HTTPS and isolated storage | Staging; production before launch                       |
 | Private storage, file scanning and recovery credentials/keys                           | Documents, backups and recovery drill                   |

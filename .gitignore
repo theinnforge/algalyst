@@ -11,6 +11,9 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+apps/android/.expo/
+apps/android/android/
+apps/android/ios/
 **/.mvn/wrapper/maven-wrapper.jar
 **/.mvn/wrapper/maven-wrapper.jar.download
 **/.mvn/wrapper/download.*

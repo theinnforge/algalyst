@@ -1,0 +1,31 @@
+{
+  "name": "@algalyst/android",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start --go --lan",
+    "start:dev-client": "expo start --dev-client --localhost",
+    "android": "node ../../scripts/android-native.mjs run",
+    "prebuild": "node ../../scripts/android-native.mjs prebuild",
+    "typecheck": "tsc --project tsconfig.json",
+    "build": "expo export --platform android --output-dir dist",
+    "test": "node --experimental-strip-types tests/run.mjs",
+    "native:check": "node ../../scripts/android-native.mjs check",
+    "verify:gates": "node ../../scripts/android-native.mjs gates"
+  },
+  "dependencies": {
+    "@algalyst/shared": "0.1.0",
+    "expo": "58.1.1",
+    "expo-build-properties": "58.0.12",
+    "expo-constants": "58.0.16",
+    "expo-dev-client": "58.0.22",
+    "react": "19.3.0",
+    "react-native": "0.88.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/xcode": "3.0.0"
+  }
+}
