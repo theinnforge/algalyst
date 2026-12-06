@@ -212,7 +212,7 @@ Remove-Item Env:APP_ENV -ErrorAction SilentlyContinue
 Remove-Item Env:ANDROID_API_URL -ErrorAction SilentlyContinue
 ```
 
-`npm run prebuild --workspace @algalyst/android` regenerates configuration without installation/build. Generated native directories and `.expo` are ignored. Retain configuration/plugin changes and the npm lockfile in source control. Use a separate checkout if comparing independent native configurations simultaneously.
+`npm run native:prebuild --workspace @algalyst/android` regenerates configuration without installation/build. The explicit `native:prebuild` name avoids npm's automatic `prebuild` lifecycle hook: ordinary `npm run build` exports JavaScript without requiring a native JDK or SDK. Native checks and device builds still generate their native projects explicitly. Generated native directories and `.expo` are ignored. Retain configuration/plugin changes and the npm lockfile in source control. Use a separate checkout if comparing independent native configurations simultaneously.
 
 ### Verify development and test isolation
 
