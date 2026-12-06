@@ -1,6 +1,6 @@
 # Developer local setup
 
-[Troubleshooting](troubleshooting.md) · [Current implementation status](implementation/status.md) · [P01 evidence](implementation/reports/P01.md) · [P02 evidence](implementation/reports/P02-attempt-01.md)
+[Troubleshooting](troubleshooting.md) · [Current implementation status](implementation/status.md) · [P01 evidence](implementation/reports/P01.md) · [P02 evidence](implementation/reports/P02.md)
 
 [Backend and web](#run-the-backend-and-web-app) · [Expo Go on your phone](#run-expo-go-on-your-phone) · [Verification](#verify-the-setup)
 

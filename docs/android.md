@@ -1,6 +1,6 @@
 # Expo Android setup
 
-[Developer setup](development.md) · [P02 brief](implementation/phases/P02.md) · [P02 evidence](implementation/reports/P02-attempt-01.md)
+[Developer setup](development.md) · [P02 brief](implementation/phases/P02.md) · [P02 evidence](implementation/reports/P02.md)
 
 P02 introduces Expo development builds and Continuous Native Generation (CNG). Native Android files are generated from a pinned template and config plugins; edit app configuration/plugins rather than generated files. The app uses shared API types and validation while retaining native UI. Local builds require no Expo account or cloud build service. Expo Go QR preview is available immediately; custom native physical-device verification and emulator instructions follow below. This setup is **partial**, with clean-install, custom-device and CI evidence still pending. Windows native lint, the unit-test task and debug APK build passed on 2026-12-06 (Oracle 21.0.2, Gradle 9.4.1).
 
@@ -136,7 +136,9 @@ Keep the root lockfile with the source. Ordinary clones use `npm ci`; use `npm i
 
 `npm run check` covers root formatting/lint and every workspace's types, JavaScript/declaration builds and tests. Android `build` exports an Android JavaScript bundle with Metro, proving shared-source bundling. `check:android:native` generates Android from the exact template, checks the generated wrapper pin, then runs `:app:lintDebug`, `:app:testDebugUnitTest` and `:app:assembleDebug`. The native unit-test task may have no native tests yet; the behavioral tests are the Android Node tests and required device journey, not a claim of native unit coverage.
 
-`verify:android:gates` requires the generated project from the preceding check. It copies the project into a disposable directory, requires a passing debug-build baseline, adds an unresolved Kotlin reference, and requires the compiler to reject that specific fault. Original source is untouched. Native checks deliberately use synthetic development configuration, irrespective of shell endpoint settings.
+`verify:android:gates` requires the generated project from the preceding check. It copies the project into a disposable directory, requires a passing Kotlin compilation baseline, adds an unresolved Kotlin reference, and requires the compiler to reject that specific fault. Original source is untouched. Native checks deliberately use synthetic development configuration, irrespective of shell endpoint settings.
+
+The `android` CI job sets `ANDROID_CI_SINGLE_ABI=1`, which passes `-PreactNativeArchitectures=arm64-v8a` to Gradle instead of compiling all four template architectures. This representative debug APK does not establish coverage of other ABIs; ordinary local/distribution configuration is unchanged. The native fault gate uses `:app:compileDebugKotlin` for both its clean baseline and deliberate fault, avoiding a second APK/C++ build. Native lint, unit-test task and one full debug APK build remain required.
 
 The `android` CI job starts with `npm ci`, downloads the pinned Android JDK archive with its recorded SHA-256, installs selected SDK packages and runs formatting, lint, Android types/tests/export, native checks and the native gate demonstration. Existing web/backend/integration jobs remain required. CI must verify clean installation using the updated root lockfile. A CI APK build does not establish a device launch.
 

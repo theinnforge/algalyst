@@ -56,6 +56,8 @@ jobs:
     env:
       APP_ENV: development
       ANDROID_API_URL: http://127.0.0.1:8080
+      # One representative device ABI; distribution builds retain all targets.
+      ANDROID_CI_SINGLE_ABI: '1'
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0

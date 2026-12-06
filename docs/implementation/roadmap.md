@@ -21,7 +21,7 @@ Then P57 → P58 → P59 → P60. Backend/web completion at P55 is not cross-pla
 | Phase | Outcome | Requires | State | Latest report |
 |---|---|---|---|---|
 | [P01](reports/P01.md) | Backend and web toolchain | None | complete | [Completion report](reports/P01.md) |
-| [P02](phases/P02.md) | Android and shared-package toolchain | [P01](reports/P01.md) | partial | [Attempt 01](reports/P02-attempt-01.md) |
+| [P02](phases/P02.md) | Android and shared-package toolchain | [P01](reports/P01.md) | partial | [Consolidated report](reports/P02.md) |
 | [P03](phases/P03.md) | Persistence, API and audit foundations | [P02](phases/P02.md) | not started | — |
 | [P04](phases/P04.md) | OTP identity and sessions — backend and web | [P03](phases/P03.md) | not started | — |
 | [P05](phases/P05.md) | OTP identity and sessions — Android | [P55](phases/P55.md) | deferred | — |

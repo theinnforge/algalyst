@@ -92,6 +92,9 @@ console.log(`Android Java ${actualJava} selected.`);
 
 const gradle = windows ? 'gradlew.bat' : './gradlew';
 const gradleArgs = ['--no-daemon', '--console=plain'];
+// Pass a CLI property so it overrides the generated four-ABI default.
+if (process.env.ANDROID_CI_SINGLE_ABI === '1')
+  gradleArgs.push('-PreactNativeArchitectures=arm64-v8a');
 if (['prebuild', 'run', 'check'].includes(mode)) {
   const requireFromApp = createRequire(join(app, 'package.json'));
   requireSuccess(
@@ -177,12 +180,12 @@ if (['prebuild', 'run', 'check'].includes(mode)) {
       windows ? 'junction' : 'dir',
     );
     const nativeRoot = join(scratch, 'apps/android/android');
-    // This mode requires a generated project from native:check. It must first
-    // build successfully here, so missing SDK/dependencies cannot prove a gate.
-    console.log('Building the disposable Android baseline...');
+    // Native checks already assemble the APK. This gate needs a passing Kotlin
+    // baseline, not another full C++/APK build, before testing a Kotlin fault.
+    console.log('Compiling the disposable Android Kotlin baseline...');
     requireSuccess(
-      run(gradle, [...gradleArgs, ':app:assembleDebug'], nativeRoot, true),
-      'Disposable Android baseline',
+      run(gradle, [...gradleArgs, ':app:compileDebugKotlin'], nativeRoot, true),
+      'Disposable Android Kotlin baseline',
     );
     const faultDirectory = join(
       nativeRoot,
@@ -198,7 +201,7 @@ if (['prebuild', 'run', 'check'].includes(mode)) {
     );
     const failed = run(
       gradle,
-      [...gradleArgs, ':app:assembleDebug'],
+      [...gradleArgs, ':app:compileDebugKotlin'],
       nativeRoot,
     );
     if (
