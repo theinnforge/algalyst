@@ -47,6 +47,8 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
+      - name: Prepare PostgreSQL foundation roles
+        run: python3 scripts/prepare-postgres.py
       - run: ./apps/backend/mvnw --batch-mode verify
       - run: node scripts/verify-gates.mjs --backend
 
@@ -125,8 +127,10 @@ jobs:
           node-version-file: .node-version
       - run: npm install --global npm@12.2.3
       - run: npm ci
-      - run: ./apps/backend/mvnw --batch-mode verify
       - run: python3 scripts/smoke-infra.py
+      - name: Prepare PostgreSQL foundation roles
+        run: python3 scripts/prepare-postgres.py
+      - run: ./apps/backend/mvnw --batch-mode verify
       - name: Start backend and Vite, then verify the proxy
         shell: bash
         run: |

@@ -8,9 +8,14 @@ paths:
       operationId: getHealth
       summary: Application liveness without external dependencies
       security: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
       responses:
         '200':
           description: Application is running. No dependency or configuration details.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
           content:
             application/json:
               schema:
@@ -21,3 +26,106 @@ paths:
                   status:
                     type: string
                     enum: [UP]
+components:
+  parameters:
+    RequestId:
+      name: X-Request-ID
+      in: header
+      required: false
+      description: Optional correlation ID. Invalid values are replaced with a generated UUID.
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._-]{1,64}$'
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: >-
+        Required only by operations that explicitly opt into idempotency. Bound to the
+        authorized actor, business, property and operation. Changed request bytes
+        with the same key return 409. Authorization and input validation run on retries.
+        Successful responses are replayable for at least 24 hours; after cleanup a key
+        can execute again. Never use this store for OTPs, tokens or private documents.
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._:-]{1,128}$'
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 2147483647
+        default: 0
+    Size:
+      name: size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  headers:
+    RequestId:
+      description: Correlation ID also returned in error bodies.
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._-]{1,64}$'
+  schemas:
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [code, message, requestId, timestamp]
+      properties:
+        code:
+          type: string
+          description: Stable machine-readable code; never a database or exception message.
+        message:
+          type: string
+          description: Safe public summary without rejected values or sensitive identifiers.
+        requestId:
+          type: string
+          pattern: '^[A-Za-z0-9._-]{1,64}$'
+        timestamp:
+          type: integer
+          format: int64
+          minimum: 0
+          description: UTC epoch milliseconds.
+    PageResult:
+      type: object
+      additionalProperties: false
+      required: [items, page, size, total]
+      properties:
+        items:
+          type: array
+          items: {}
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          format: int64
+          minimum: 0
+  responses:
+    ValidationError:
+      description: Invalid input. No rejected values or internal validation details are disclosed.
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Conflict:
+      description: Stale version, incompatible state or idempotency payload mismatch.
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'

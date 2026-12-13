@@ -1,6 +1,6 @@
 # Expo Android setup
 
-[Developer setup](development.md) · [P02 brief](implementation/phases/P02.md) · [P02 evidence](implementation/reports/P02.md)
+[Developer setup](development.md) · [P02 brief](implementation/reports/P02.md) · [P02 evidence](implementation/reports/P02.md)
 
 P02 introduces Expo development builds and Continuous Native Generation (CNG). Native Android files are generated from a pinned template and config plugins; edit app configuration/plugins rather than generated files. The app uses shared API types and validation while retaining native UI. Local builds require no Expo account or cloud build service. Expo Go QR preview is available immediately; custom native physical-device verification and emulator instructions follow below. This setup is **partial**, with clean-install, custom-device and CI evidence still pending. Windows native lint, the unit-test task and debug APK build passed on 2026-12-06 (Oracle 21.0.2, Gradle 9.4.1).
 

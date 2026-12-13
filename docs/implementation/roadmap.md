@@ -2,7 +2,7 @@
 
 [Execution contract](README.md#execution-contract) · [Current status](status.md) · [Requirement coverage](coverage.md)
 
-P01 is **complete**; all subsequent phases are **not started**. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
+P01–P03 are **complete**; P04 is next eligible and **not started**. Later phases retain their row states. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
 
 External readiness is tracked in [status](status.md#external-dependencies) from the foundation milestone. Live approvals must be obtained before their applicable gates; no production action is implied by this roadmap.
 
@@ -14,16 +14,16 @@ Backend/web track after P01: P02 → P03 → P04 → P06 → P08 → P10 → P11
 
 Android track after P55: P05 → P07 → P09 → P13 → P15 → P17 → P19 → P21 → P23 → P25 → P27 → P29 → P32 → P34 → P36 → P38 → P40 → P42 → P44 → P46 → P48 → P50 → P52 → P54 → P56.
 
-Then P57 → P58 → P59 → P60. Backend/web completion at P55 is not cross-platform acceptance or production readiness. P02 is partial and must finish its remaining setup/check/CI gates before P03 starts. User decision (2026-12-06): custom-native device launch/isolation/network-policy verification moves to P57 after the app is fully built; those checks remain pending before release. See the [execution contract](README.md#phase-boundaries-and-dependencies).
+Then P57 → P58 → P59 → P60. Backend/web completion at P55 is not cross-platform acceptance or production readiness. P02 is complete based on preserved local results and user-confirmed hosted CI; P03 is complete with local and user-confirmed hosted CI verification; P04 is next. User decision (2026-12-06): custom-native device launch/isolation/network-policy verification moves to P57 after the app is fully built; those checks remain pending before release. See the [execution contract](README.md#phase-boundaries-and-dependencies).
 
 ## Milestone 1 — Foundation
 
 | Phase | Outcome | Requires | State | Latest report |
 |---|---|---|---|---|
 | [P01](reports/P01.md) | Backend and web toolchain | None | complete | [Completion report](reports/P01.md) |
-| [P02](phases/P02.md) | Android and shared-package toolchain | [P01](reports/P01.md) | partial | [Consolidated report](reports/P02.md) |
-| [P03](phases/P03.md) | Persistence, API and audit foundations | [P02](phases/P02.md) | not started | — |
-| [P04](phases/P04.md) | OTP identity and sessions — backend and web | [P03](phases/P03.md) | not started | — |
+| [P02](reports/P02.md) | Android and shared-package toolchain | [P01](reports/P01.md) | complete | [Completion report](reports/P02.md) |
+| [P03](reports/P03.md) | Persistence, API and audit foundations | [P02](reports/P02.md) | complete | [Completion report](reports/P03.md) |
+| [P04](phases/P04.md) | OTP identity and sessions — backend and web | [P03](reports/P03.md) | not started | — |
 | [P05](phases/P05.md) | OTP identity and sessions — Android | [P55](phases/P55.md) | deferred | — |
 | [P06](phases/P06.md) | Onboarding, memberships and authorization — backend and web | [P04](phases/P04.md) | not started | — |
 | [P07](phases/P07.md) | Onboarding, memberships and authorization — Android | [P05](phases/P05.md) | deferred | — |
