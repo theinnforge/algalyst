@@ -2,21 +2,13 @@
 
 [Roadmap](roadmap.md) · [Execution contract](README.md#execution-contract)
 
-- **Stage:** P01 complete; P02 Expo Android scaffolding is implemented but **partial**. No business features exist.
-- **Active phase:** [P02 — Android and shared-package toolchain](phases/P02.md). Resume its [consolidated report](reports/P02.md) and [Android setup](../android.md); P03 remains ineligible until required P02 verification passes.
-- **Implemented:** Expo development client, npm workspace, shared health validation, safe connectivity/retry UI, isolated public environment/app/deep-link configuration, pinned native template/toolchain, Android checks and native build-fault CI gate.
-- **Verified here:** 21 Android configuration/network/wrapper/JDK/SDK/process-launch unit tests and two existing shared tests on the agent's Node 22 with type stripping; formatting/syntax/link outcomes are in the attempt report. These do not prove native/device behavior or the selected Node 26 toolchain.
-- **Latest native work:** user-hosted Windows `npm.cmd run check:android:native` passed with Oracle 21.0.2 and Gradle 9.4.1: Android lint, native unit-test task and debug APK build; 15m 27s, 579 actionable tasks (547 executed, 32 up-to-date). The Windows batch launcher now avoids deprecated shell-with-arguments spawning; the disposable baseline subsequently built successfully through that launcher. The user reports the native fault gate passed (final diagnostic not pasted).
-- **Phone evidence:** user confirmed Expo Go launch, browser health `UP`, app connection and stop-backend/reload/failure/restart/Try again recovery. The saved endpoint and daily procedure are in [local setup](../development.md#run-expo-go-on-your-phone). Development/test routing isolation is also user-verified (9080 failure/success/failure, then restored 8080 connection). Custom native/device acceptance is deferred by user decision to P57 after the app is fully built.
-- **Latest root verification:** user reports `npm.cmd ci` and `npm.cmd run check` both passed on Windows: clean dependency installation, formatting/lint, all workspace types/builds/Metro export/tests. Expo `install --check` also reports “Dependencies are up to date”.
-- **Latest source gates:** user supplied `Web/shared gate verification passed`, including rejection of Android application-type and strict-null faults.
-- **Latest CI:** web job failed because npm automatically ran Android `prebuild` during workspace builds and encountered runner Java 17. Renamed that explicit native command to `native:prebuild`; Metro export remains the normal build. All 21 focused tests/formatting pass; hosted rerun pending.
-- **CI duration adjustment:** Android CI now requests arm64-v8a only; the fault demonstration checks Kotlin compilation instead of assembling a second APK. Native lint/tests/APK checks remain. Focused tests/formatting pass; hosted timing and outcome pending.
-- **Hosted baseline:** user reports all CI jobs passed for the previously pushed version. At local HEAD `cf5f818`, CI duration optimizations are still uncommitted; their pushed revision needs its own passing run.
-- **Pending:** commit/push CI optimizations, verify that revision in hosted CI, then final completion report/cleanup. Custom-native device/package/deep-link/network-policy verification is deferred to P57 and no longer blocks P02 closure. Windows native dependencies cannot run in this Linux shell; Windows interop is unavailable.
-- **Sequence:** finish P02 setup, complete backend/web features through P55, then deferred Android feature phases, then P57–P60. Follow roadmap prerequisites, not numeric adjacency. Expo setup stays in P02.
-- **P01 evidence:** [completion report](reports/P01.md). Its [wrapper HTTP 429 amendment](reports/P01.md#amendment--ci-wrapper-download-http-429-2026-12-05) still needs a hosted rerun against the fix; earlier passing CI remains historical evidence.
-- **Cleanup:** P02 brief retained and linked; no completion cleanup, commits, pushes or deployment performed.
+- **Stage:** P01–P03 complete. P03 persistence/API/audit foundations are verified; no business features exist yet.
+- **Next eligible phase:** [P04 — OTP identity and sessions — backend and web](phases/P04.md), not started. Read the [P03 completion report](reports/P03.md), [foundation contracts/setup](../backend-foundations.md), current OpenAPI and migrations before beginning.
+- **Delivered:** Flyway V1/V2, separate application/migration roles, explicit global/business/property scopes, UUID/paise/UTC/Kolkata conventions, request IDs, safe API errors/pages, optimistic conflicts, transactional retry replay and permanent redacted version/archive history.
+- **Verification:** saved Windows Surefire reports confirm 20/20 Java tests, zero errors/skips. User-confirmed Maven verification, backend deliberate-fault gates and full root npm checks passed after the recorded assertion and line-ending fixes. The user confirmed all hosted CI jobs pass for the submitted implementation. No CI run URL or independently inspected hosted SHA was supplied; hosted evidence is explicitly user-reported.
+- **Evidence:** implementation commit `6d95434`; full criteria/results in the completion report and preserved [attempt history](reports/P03.md#historical-attempt-01-and-amendments). Initial agent-side WSL/runtime blockers and observed failures remain historical, not hidden.
+- **Cleanup:** P03 brief references redirected to its completion record; only its completed brief removed. All future briefs and historical reports remain. Final local links/fragments and diff checks are recorded in the completion report.
+- **Sequence:** continue backend/web through P55, then deferred Android phases and P57–P60. Custom-native device launch/package/storage/deep-link/network-policy checks remain explicitly assigned to P57. OTP/session cleanup is implemented with P04's tables; P11 configures bounded log retention. No P04 code, merge, push or deployment is included in this closeout.
 
 ## External dependencies
 
@@ -24,7 +16,7 @@ P01 Java/Node/container tooling and package access are verified in the completio
 
 | Dependency                                                                             | Needed by                                               |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Expo dependency/native compatibility, SDK/JDK tooling and physical-device verification    | P02                                                     |
+| Custom-native device/package/deep-link/network-policy verification                     | P57                                                     |
 | SMS/WhatsApp provider choice and test credentials; live sender/templates               | Authentication, messaging; live approval before release |
 | AWS eligibility/paid-plan readiness, region, budget, domain/HTTPS and isolated storage | Staging; production before launch                       |
 | Private storage, file scanning and recovery credentials/keys                           | Documents, backups and recovery drill                   |

@@ -4,7 +4,7 @@
 
 [Backend and web](#run-the-backend-and-web-app) · [Expo Go on your phone](#run-expo-go-on-your-phone) · [Verification](#verify-the-setup)
 
-This guide sets up the P01 backend, web application, shared TypeScript package and synthetic local infrastructure. Windows PowerShell is the locally verified workflow. Linux/macOS equivalents are listed below; GitHub Actions runs the Linux checks. P02 adds the [Expo Android workflow](android.md). Expo Go launch, phone/backend connectivity and failure/retry recovery are user-verified; custom native builds and their device/CI checks remain pending. Business features belong to later phases.
+This guide sets up the P01 backend, web application, shared TypeScript package and synthetic local infrastructure. Windows PowerShell is the locally verified workflow. Linux/macOS equivalents are listed below; GitHub Actions runs the Linux checks. P02 adds the [Expo Android workflow](android.md). Expo Go launch, phone/backend connectivity and failure/retry recovery are user-verified; native build and hosted CI are user-confirmed complete; custom-native device acceptance remains assigned to P57. P03 adds the [database/API/audit foundations](backend-foundations.md). Business features belong to later phases.
 
 ## Prerequisites
 
@@ -40,6 +40,7 @@ cd algalyst
 npm.cmd ping
 npm.cmd ci
 .\apps\backend\mvnw.cmd --version
+py -3 scripts/prepare-postgres.py
 .\apps\backend\mvnw.cmd --batch-mode verify
 npm.cmd run check
 ```
@@ -49,6 +50,8 @@ Expect registry `PONG`, Maven selecting Java 27, backend `BUILD SUCCESS`, and a 
 Use `npm ci` for a normal clone: the root [lockfile](../package-lock.json) is already present. `npm install` is for intentional dependency changes and regenerates the lockfile. Do not bypass engine or peer-dependency checks to make an incompatible dependency set install.
 
 ## Start local infrastructure
+
+P03 backend startup and database tests require PostgreSQL and separate local roles. Run `py -3 scripts/prepare-postgres.py` (Linux/macOS: `python3 scripts/prepare-postgres.py`) before Maven verification or starting the backend. It handles existing volumes without deleting data. See [foundation verification](backend-foundations.md#run-and-verify).
 
 From the repository root:
 

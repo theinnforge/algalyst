@@ -55,7 +55,7 @@ Apply this sequence only after **all** phase acceptance criteria and required ve
 
 If interrupted, use the saved report and working tree to finish cleanup without losing evidence. If evidence is incomplete, retain the brief, or restore it from available source history if it was removed prematurely, and report the phase as partial. Record new failures in an amendment rather than rewriting successful historical observations.
 
-The completion report becomes the permanent phase handoff; repository code and actual checks remain the evidence of implementation. Reports are never deleted as part of routine completion cleanup. When the user explicitly requests consolidation, preserve the full reports as historical sections in one phase report, redirect all links to their new sections, validate preserved evidence and links, then remove only the superseded report files. P01 follows this exception in `reports/P01.md`. File deletion is housekeeping; targeted reading remains the context-saving mechanism.
+The completion report becomes the permanent phase handoff; repository code and actual checks remain the evidence of implementation. Reports are never deleted as part of routine completion cleanup. When the user explicitly requests consolidation, preserve the full reports as historical sections in one phase report, redirect all links to their new sections, validate preserved evidence and links, then remove only the superseded report files. P01, P02 and P03 follow this exception in `reports/P01.md`, `reports/P02.md` and `reports/P03.md`. File deletion is housekeeping; targeted reading remains the context-saving mechanism.
 
 ## Keep context and reports small
 
@@ -74,7 +74,7 @@ Name reports `reports/PXX-attempt-NN.md`, incrementing the attempt for continuat
 
 Keep each completed phase’s original acceptance baseline in its completion report even if later amendments change current behavior. The roadmap must keep that completion record reachable. See [completion cleanup](#completion-cleanup) for deleting briefs without breaking handoffs.
 
-The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. P01 has a verified [completion report](reports/P01.md); its earlier attempt history is preserved in that same file. P02 is partial; Android feature phases are deferred and the backend/web track follows P02 as recorded in the roadmap.
+The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. P01 has a verified [completion report](reports/P01.md); its earlier attempt history is preserved in that same file. P02 and P03 are complete; P04 is next eligible. Android feature phases remain deferred as recorded in the roadmap.
 
 ## Optional GitHub tracking
 
