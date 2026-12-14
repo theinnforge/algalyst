@@ -82,3 +82,7 @@ docker compose exec -T postgres psql -U algalyst_local -d algalyst_dev -c "DELET
 ```
 
 This resets all local phone/IP/device counters, preserving users, sessions, challenges and history. It does not remove an active 60-second challenge cooldown. Custom database/schema setups need their corresponding local connection. Restart the backend after code changes and reload the browser before retrying. Keep hourly limits enforced in deployed environments.
+
+## Scheduled cleanup and deterministic tests
+
+Background scheduling is enabled by default. The isolated authentication and actual-application database HTTP test contexts set `algalyst.scheduling.enabled=false` so startup maintenance cannot race fixture truncation or schema teardown. The system clock bean and all application services remain available. Cleanup behavior is exercised explicitly by the controlled PostgreSQL tests, including bounded batches and retention of permanent history. Scheduler configuration tests cover both default-on application behavior and disabled scheduling with the clock retained. Normal local/deployed applications keep scheduling enabled.

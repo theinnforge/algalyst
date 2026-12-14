@@ -24,10 +24,12 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.scheduling.annotation.ScheduledAnnotationBeanPostProcessor;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -35,7 +37,8 @@ import org.springframework.test.context.DynamicPropertySource;
 
 @SpringBootTest(
     classes = {AlgalystApplication.class, AuthenticationHttpTest.Fixtures.class},
-    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "algalyst.scheduling.enabled=false")
 @ActiveProfiles("authentication-test")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @ExtendWith(OutputCaptureExtension.class)
@@ -46,6 +49,7 @@ class AuthenticationHttpTest {
           .getOrDefault("P03_TEST_DATABASE_URL", "jdbc:postgresql://127.0.0.1:5432/algalyst_dev");
   @LocalServerPort private int port;
   @Autowired private MutableClock clock;
+  @Autowired private ApplicationContext application;
 
   @TestConfiguration(proxyBeanMethods = false)
   static class Fixtures {
@@ -87,6 +91,9 @@ class AuthenticationHttpTest {
 
   @BeforeEach
   void resetFixtures() {
+    assertTrue(
+        application.getBeansOfType(ScheduledAnnotationBeanPostProcessor.class).isEmpty(),
+        "Fixture reset requires disabled background scheduling");
     clock.reset();
     owner()
         .execute(

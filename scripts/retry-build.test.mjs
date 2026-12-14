@@ -36,10 +36,11 @@ test('refreshes Gradle dependency metadata only on a resolution retry', async ()
   assert.equal(environments[1].CI_REFRESH_DEPENDENCIES, '1');
 });
 
-test('fails immediately for compilation and test failures, including expected HTTP 429 assertions', async () => {
+test('fails immediately for compilation, test and database fixture failures', async () => {
   for (const output of [
     'Compilation failed: unresolved reference MissingInput',
     'Tests run: 2, Failures: 1; expected HTTP 429 but was 200',
+    'PessimisticLockingFailureException: ERROR: deadlock detected; Tests run: 44, Errors: 1',
   ]) {
     let calls = 0;
     await assert.rejects(
