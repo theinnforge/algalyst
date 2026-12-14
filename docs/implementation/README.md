@@ -74,7 +74,7 @@ Name reports `reports/PXX-attempt-NN.md`, incrementing the attempt for continuat
 
 Keep each completed phase’s original acceptance baseline in its completion report even if later amendments change current behavior. The roadmap must keep that completion record reachable. See [completion cleanup](#completion-cleanup) for deleting briefs without breaking handoffs.
 
-The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. P01 has a verified [completion report](reports/P01.md); its earlier attempt history is preserved in that same file. P02 and P03 are complete; P04 is next eligible. Android feature phases remain deferred as recorded in the roadmap.
+The [coverage matrix](coverage.md) assigns requirements and every section 23 scenario to phases. It records ownership, not passed tests. During implementation, report AC outcomes and test entry points; during release, reconcile every scenario with actual evidence. P01 has a verified [completion report](reports/P01.md); its earlier attempt history is preserved in that same file. P02 and P03 are complete; P04 is partial pending verification. Android feature phases remain deferred as recorded in the roadmap.
 
 ## Optional GitHub tracking
 

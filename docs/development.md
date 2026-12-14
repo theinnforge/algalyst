@@ -96,6 +96,8 @@ Spring does not load the root `.env` file: set its variables in the backend term
 
 ## Run the backend and web app
 
+P04 adds [OTP login and account-security setup](authentication.md). For its synthetic web preview, use the explicit loopback-only `local` backend profile and fixture phones documented there; the default delivery adapter is disabled.
+
 Open separate PowerShell terminals, each in the repository root. Keep the two application terminals running.
 
 Backend terminal:

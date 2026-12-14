@@ -8,7 +8,7 @@
     "typecheck": "tsc --project tsconfig.json",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "vitest run"
+    "test": "vitest run && node tests/auth-client.node.mjs"
   },
   "dependencies": {
     "@algalyst/shared": "0.1.0",

@@ -35,6 +35,8 @@ class ApplicationDatabaseTest {
 
   @DynamicPropertySource
   static void database(DynamicPropertyRegistry properties) {
+    properties.add("algalyst.auth.delivery", () -> "disabled");
+    properties.add("algalyst.auth.cookie-secure", () -> "true");
     properties.add(
         "spring.datasource.url",
         () -> BASE + (BASE.contains("?") ? "&" : "?") + "currentSchema=" + SCHEMA);

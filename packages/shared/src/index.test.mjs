@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isApiError, isHealthResponse } from './index.ts';
+import './auth.test.mjs';
 
 test('accepts the public application health response', () => {
   assert.equal(isHealthResponse({ status: 'UP' }), true);

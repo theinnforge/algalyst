@@ -37,10 +37,12 @@ public class ApiErrors extends ResponseEntityExceptionHandler {
 
   @ExceptionHandler(ApiFailure.class)
   ResponseEntity<ErrorBody> applicationFailure(ApiFailure failure, WebRequest request) {
-    return ResponseEntity.status(failure.status())
-        .body(
-            new ErrorBody(
-                failure.code(), failure.getMessage(), requestId(request), clock.millis()));
+    ResponseEntity.BodyBuilder response = ResponseEntity.status(failure.status());
+    if (failure.retryAfterSeconds() > 0) {
+      response.header(HttpHeaders.RETRY_AFTER, Long.toString(failure.retryAfterSeconds()));
+    }
+    return response.body(
+        new ErrorBody(failure.code(), failure.getMessage(), requestId(request), clock.millis()));
   }
 
   @ExceptionHandler({ConcurrencyFailureException.class, DataIntegrityViolationException.class})
