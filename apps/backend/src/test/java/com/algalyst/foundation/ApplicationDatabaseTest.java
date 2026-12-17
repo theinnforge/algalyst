@@ -21,7 +21,9 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 /** Boots the actual application with real migrations and least-privilege database credentials. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(
+    webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+    properties = "algalyst.scheduling.enabled=false")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @ActiveProfiles("database-test")
 class ApplicationDatabaseTest {
@@ -35,6 +37,8 @@ class ApplicationDatabaseTest {
 
   @DynamicPropertySource
   static void database(DynamicPropertyRegistry properties) {
+    properties.add("algalyst.auth.delivery", () -> "disabled");
+    properties.add("algalyst.auth.cookie-secure", () -> "true");
     properties.add(
         "spring.datasource.url",
         () -> BASE + (BASE.contains("?") ? "&" : "?") + "currentSchema=" + SCHEMA);

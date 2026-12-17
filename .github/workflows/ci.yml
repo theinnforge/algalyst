@@ -49,7 +49,14 @@ jobs:
           node-version-file: .node-version
       - name: Prepare PostgreSQL foundation roles
         run: python3 scripts/prepare-postgres.py
-      - run: ./apps/backend/mvnw --batch-mode verify
+      - name: Cache Maven bootstrap downloads
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            apps/backend/.mvn/wrapper/maven-wrapper.jar
+            ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('apps/backend/.mvn/wrapper/maven-wrapper.properties') }}
+      - run: node scripts/retry-build.mjs ./apps/backend/mvnw --batch-mode verify
       - run: node scripts/verify-gates.mjs --backend
 
   android:
@@ -92,15 +99,25 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-37.0" "build-tools;37.0.0" \
             "ndk;27.1.12297006" "cmake;3.31.6" "platform-tools"
+      - name: Cache Android Gradle dependencies
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-android-gradle-${{ hashFiles('package-lock.json', 'apps/android/native-toolchain.json', 'apps/android/plugins/**', 'apps/android/config/**') }}
+          restore-keys: |
+            ${{ runner.os }}-android-gradle-
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck --workspace @algalyst/android
       - run: npm test --workspace @algalyst/android
       - run: npm run build --workspace @algalyst/android
-      - run: npm run check:android:native
+      - run: node scripts/retry-build.mjs --gradle npm run check:android:native
       - run: npm run verify:android:gates
 
   integration:
+    needs: backend
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -130,7 +147,14 @@ jobs:
       - run: python3 scripts/smoke-infra.py
       - name: Prepare PostgreSQL foundation roles
         run: python3 scripts/prepare-postgres.py
-      - run: ./apps/backend/mvnw --batch-mode verify
+      - name: Restore Maven bootstrap downloads
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            apps/backend/.mvn/wrapper/maven-wrapper.jar
+            ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('apps/backend/.mvn/wrapper/maven-wrapper.properties') }}
+      - run: node scripts/retry-build.mjs ./apps/backend/mvnw --batch-mode verify
       - name: Start backend and Vite, then verify the proxy
         shell: bash
         run: |

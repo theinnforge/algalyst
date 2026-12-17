@@ -12,6 +12,138 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.auth-shell {
+  max-width: 1120px;
+  width: 100%;
+}
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+.auth-shell section {
+  padding-block: 2rem;
+}
+.auth-shell h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+.sign-in {
+  max-width: 35rem;
+  margin-block: 2rem;
+}
+.verification-form {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 30rem;
+  margin-block: 1.5rem;
+}
+.verification-form label {
+  font-weight: 600;
+}
+.verification-form input {
+  width: 100%;
+  border: 1px solid #789087;
+  background: #fffefa;
+  color: #153f36;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.verification-form input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b47b45;
+  outline-offset: 3px;
+}
+.field-help {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4e6259;
+  margin-block: 0.2rem 0.6rem;
+}
+.form-error {
+  color: #9b2925;
+  line-height: 1.5;
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+button.secondary {
+  background: transparent;
+  color: #153f36;
+}
+button.text-button {
+  background: transparent;
+  border-color: transparent;
+  color: #153f36;
+  text-decoration: underline;
+  padding-inline: 0.3rem;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.security-content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+}
+.security-content section {
+  min-width: 0;
+  max-width: none;
+}
+.account-intro {
+  flex: 0;
+}
+.session-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.session-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid #cbd2c8;
+}
+.session-list p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #4e6259;
+  margin-block: 0.3rem;
+}
+.session-list button {
+  flex-shrink: 0;
+}
+.auth-shell footer {
+  margin-top: auto;
+  width: 100%;
+}
+.auth-shell footer p {
+  font-size: 0.8rem;
+  color: #4e6259;
+}
+@media (max-width: 720px) {
+  .security-content {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .session-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

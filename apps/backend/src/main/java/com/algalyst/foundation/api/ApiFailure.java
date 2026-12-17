@@ -2,13 +2,13 @@ package com.algalyst.foundation.api;
 
 import java.io.Serial;
 
-public final class ApiFailure extends RuntimeException {
+public class ApiFailure extends RuntimeException {
   @Serial private static final long serialVersionUID = 1L;
 
   private final int status;
   private final String code;
 
-  private ApiFailure(int status, String code, String message) {
+  protected ApiFailure(int status, String code, String message) {
     super(message);
     this.status = status;
     this.code = code;
@@ -20,6 +20,10 @@ public final class ApiFailure extends RuntimeException {
 
   public static ApiFailure notFound() {
     return new ApiFailure(404, "NOT_FOUND", "The requested resource is unavailable.");
+  }
+
+  public long retryAfterSeconds() {
+    return 0;
   }
 
   public int status() {

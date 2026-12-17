@@ -91,9 +91,7 @@ class DatabaseFoundationTest {
             .schemas(schema)
             .defaultSchema(schema)
             .placeholders(Map.of("appRole", "algalyst_app"));
-    if (target != null) {
-      configuration.target(target);
-    }
+    configuration.target(target == null ? "2" : target);
     configuration.load().migrate();
   }
 

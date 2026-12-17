@@ -92,6 +92,9 @@ console.log(`Android Java ${actualJava} selected.`);
 
 const gradle = windows ? 'gradlew.bat' : './gradlew';
 const gradleArgs = ['--no-daemon', '--console=plain'];
+// Retry cached missing metadata only after a CI repository-resolution failure.
+if (process.env.CI_REFRESH_DEPENDENCIES === '1')
+  gradleArgs.push('--refresh-dependencies');
 // Pass a CLI property so it overrides the generated four-ABI default.
 if (process.env.ANDROID_CI_SINGLE_ABI === '1')
   gradleArgs.push('-PreactNativeArchitectures=arm64-v8a');

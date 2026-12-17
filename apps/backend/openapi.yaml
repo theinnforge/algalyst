@@ -21,11 +21,263 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [status]
+                required:
+                  - status
                 properties:
                   status:
                     type: string
-                    enum: [UP]
+                    enum:
+                      - UP
+  /api/v1/auth/csrf:
+    get:
+      operationId: getCsrfToken
+      summary: Bootstrap same-origin CSRF protection and anonymous device context
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CsrfResponse'
+      security: []
+  /api/v1/auth/request:
+    post:
+      operationId: requestLoginCode
+      summary: Request SMS by default; WhatsApp only by explicit choice
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtpChallenge'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/DeliveryUnavailable'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpRequest'
+  /api/v1/auth/verify:
+    post:
+      operationId: verifyLoginCode
+      summary: Consume one code and establish secure browser cookies
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpVerify'
+  /api/v1/auth/refresh:
+    post:
+      operationId: refreshBrowserSession
+      summary: Rotate access and refresh credentials without extending absolute expiry
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+      security:
+        - RefreshCookie: []
+  /api/v1/auth/logout:
+    post:
+      operationId: logoutBrowserSession
+      summary: Revoke the current session and clear browser cookies
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /api/v1/me:
+    get:
+      operationId: getCurrentProfile
+      summary: Read the authenticated stable identity
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /api/v1/me/sessions:
+    get:
+      operationId: listMySessions
+      summary: List active sessions owned by the current user
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionPage'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+  /api/v1/me/sessions/{id}:
+    delete:
+      operationId: revokeMySession
+      summary: Revoke an owned session; foreign and nonexistent sessions are unavailable
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/Unavailable'
+  /api/v1/me/phone/request:
+    post:
+      operationId: requestPhoneChange
+      summary: Request proof of a new phone with recent current authentication
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OtpChallenge'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/DeliveryUnavailable'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpRequest'
+  /api/v1/me/phone/verify:
+    post:
+      operationId: verifyPhoneChange
+      summary: Preserve user ID/history, change the verified phone and replace all old sessions
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operation completed. Responses are not cacheable.
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpVerify'
 components:
   parameters:
     RequestId:
@@ -35,20 +287,19 @@ components:
       description: Optional correlation ID. Invalid values are replaced with a generated UUID.
       schema:
         type: string
-        pattern: '^[A-Za-z0-9._-]{1,64}$'
+        pattern: ^[A-Za-z0-9._-]{1,64}$
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      description: >-
-        Required only by operations that explicitly opt into idempotency. Bound to the
-        authorized actor, business, property and operation. Changed request bytes
-        with the same key return 409. Authorization and input validation run on retries.
-        Successful responses are replayable for at least 24 hours; after cleanup a key
-        can execute again. Never use this store for OTPs, tokens or private documents.
+      description:
+        Required only by operations that explicitly opt into idempotency. Bound to the authorized
+        actor, business, property and operation. Changed request bytes with the same key return 409. Authorization
+        and input validation run on retries. Successful responses are replayable for at least 24 hours;
+        after cleanup a key can execute again. Never use this store for OTPs, tokens or private documents.
       schema:
         type: string
-        pattern: '^[A-Za-z0-9._:-]{1,128}$'
+        pattern: ^[A-Za-z0-9._:-]{1,128}$
     Page:
       name: page
       in: query
@@ -65,17 +316,32 @@ components:
         minimum: 1
         maximum: 100
         default: 20
+    CsrfToken:
+      name: X-CSRF-TOKEN
+      in: header
+      required: true
+      description:
+        Fetch /auth/csrf with same-origin credentials before unsafe requests. Fetch a fresh
+        token after login, renewal, phone change or logout.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 512
   headers:
     RequestId:
       description: Correlation ID also returned in error bodies.
       schema:
         type: string
-        pattern: '^[A-Za-z0-9._-]{1,64}$'
+        pattern: ^[A-Za-z0-9._-]{1,64}$
   schemas:
     ApiError:
       type: object
       additionalProperties: false
-      required: [code, message, requestId, timestamp]
+      required:
+        - code
+        - message
+        - requestId
+        - timestamp
       properties:
         code:
           type: string
@@ -85,7 +351,7 @@ components:
           description: Safe public summary without rejected values or sensitive identifiers.
         requestId:
           type: string
-          pattern: '^[A-Za-z0-9._-]{1,64}$'
+          pattern: ^[A-Za-z0-9._-]{1,64}$
         timestamp:
           type: integer
           format: int64
@@ -94,11 +360,148 @@ components:
     PageResult:
       type: object
       additionalProperties: false
-      required: [items, page, size, total]
+      required:
+        - items
+        - page
+        - size
+        - total
       properties:
         items:
           type: array
           items: {}
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          format: int64
+          minimum: 0
+    Profile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - phone
+        - version
+      properties:
+        id:
+          type: string
+          format: uuid
+        phone:
+          type: string
+          pattern: ^\+[1-9][0-9]{7,14}$
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+    OtpRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - phone
+      properties:
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: E.164, formatted international, or an unprefixed 10-digit Indian mobile number.
+        channel:
+          type: string
+          enum:
+            - SMS
+            - WHATSAPP
+          default: SMS
+    OtpVerify:
+      type: object
+      additionalProperties: false
+      required:
+        - challengeId
+        - code
+      properties:
+        challengeId:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: ^[0-9]{6}$
+    OtpChallenge:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - expiresAt
+        - retryAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        expiresAt:
+          type: integer
+          format: int64
+          minimum: 0
+        retryAt:
+          type: integer
+          format: int64
+          minimum: 0
+    CsrfResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - headerName
+        - token
+      properties:
+        headerName:
+          type: string
+          enum:
+            - X-CSRF-TOKEN
+        token:
+          type: string
+          minLength: 1
+          maxLength: 512
+    SessionView:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - current
+        - createdAt
+        - lastUsedAt
+        - expiresAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        current:
+          type: boolean
+        createdAt:
+          type: integer
+          format: int64
+          minimum: 0
+        lastUsedAt:
+          type: integer
+          format: int64
+          minimum: 0
+        expiresAt:
+          type: integer
+          format: int64
+          minimum: 0
+    SessionPage:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - page
+        - size
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionView'
         page:
           type: integer
           minimum: 0
@@ -129,3 +532,68 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApiError'
+    Unauthenticated:
+      description: Authentication required or invalid/expired code. No account enumeration.
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Forbidden:
+      description: CSRF protection rejected the request.
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    RateLimited:
+      description: OTP_COOLDOWN for the 60-second resend cooldown; PHONE_RATE_LIMITED for the hourly phone cap when IP/device caps still allow a request; RATE_LIMITED when an IP or device cap is reached. Phone-specific waits allow trying another number. Rejected cooldown retries do not consume hourly send quota.
+      headers:
+        Retry-After:
+          description: Seconds until another attempt is allowed by the blocking limit.
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    DeliveryUnavailable:
+      description: OTP delivery unavailable; no login or automatic fallback occurred.
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Unavailable:
+      description: The requested resource is unavailable; foreign and nonexistent IDs have the same response.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  securitySchemes:
+    AccessCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-algalyst-access
+      description:
+        Opaque 15-minute browser credential; HttpOnly, Secure, SameSite=Strict, Path=/. Local
+        loopback test profile omits the __Host- prefix and Secure.
+    RefreshCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-algalyst-refresh
+      description:
+        Single-use rotating browser credential, fixed 30-day absolute expiry. Replay of a retained
+        used token revokes its session family. Never returned in JSON.
+security:
+  - AccessCookie: []

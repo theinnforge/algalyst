@@ -111,7 +111,7 @@ try {
         [
           'formatting',
           'apps/web/src/App.tsx',
-          (s) => s.replace("'checking'", '"checking"'),
+          (s) => `${s}\nexport const formattingFault={value:"gate"};\n`,
           `${npmCommand} run format:check`,
         ],
         [

@@ -11,13 +11,13 @@
 
 The supporting guides live in [docs/ai/](docs/ai/). Read the applicable guides before acting; do not load every guide automatically.
 
-| Task | Guide |
-|---|---|
-| Write or refactor code | [Coding standards](docs/ai/standards.md) |
-| Add modules, change dependencies, APIs, or persistence | [Architecture](docs/ai/architecture.md) |
-| Plan and complete development work | [Development workflow](docs/ai/workflow.md) |
-| Configure checks, test behavior, or verify completion | [Quality](docs/ai/quality.md) |
-| Implement, debug, simplify, or review | Relevant procedure in [Playbooks](docs/ai/playbooks.md) |
+| Task                                                   | Guide                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------- |
+| Write or refactor code                                 | [Coding standards](docs/ai/standards.md)                |
+| Add modules, change dependencies, APIs, or persistence | [Architecture](docs/ai/architecture.md)                 |
+| Plan and complete development work                     | [Development workflow](docs/ai/workflow.md)             |
+| Configure checks, test behavior, or verify completion  | [Quality](docs/ai/quality.md)                           |
+| Implement, debug, simplify, or review                  | Relevant procedure in [Playbooks](docs/ai/playbooks.md) |
 
 ## Always apply
 
@@ -32,7 +32,7 @@ The supporting guides live in [docs/ai/](docs/ai/). Read the applicable guides b
 
 ## Current repository stage
 
-P01–P03 are complete. P03's [completion report](docs/implementation/reports/P03.md) preserves its full acceptance baseline, 20/20 passing Java tests, local fault/workspace checks and user-confirmed passing hosted CI. P04 OTP identity and sessions for backend/web is next eligible and has not started. Read [current status](docs/implementation/status.md), [foundation contracts](docs/backend-foundations.md) and [developer setup](docs/development.md). Complete backend/web phases through P55 before deferred Android feature phases, following roadmap prerequisites. No business features exist yet. Keep all P03 evidence/amendments in its single completion report; do not create additional P03 attempt reports.
+P01–P03 are complete. P03's [completion report](docs/implementation/reports/P03.md) preserves its full acceptance baseline, 20/20 passing Java tests, local fault/workspace checks and user-confirmed passing hosted CI. P04 OTP identity and sessions for backend/web has passed 44 Windows Java/PostgreSQL tests; root workspace checks and backend fault gates are user-confirmed passing, and the countdown browser defect is resolved. Hosted CI and any remaining browser acceptance evidence remain pending; read its [single report](docs/implementation/reports/P04.md) and [authentication setup](docs/authentication.md). Real delivery is deferred by user decision; only local test delivery is configured. Read [current status](docs/implementation/status.md), [foundation contracts](docs/backend-foundations.md) and [developer setup](docs/development.md). Complete backend/web phases through P55 before deferred Android feature phases, following roadmap prerequisites. Authentication is the only implemented application workflow; business/property features have not started. Keep all P03 evidence/amendments in its single completion report; do not create additional P03 attempt reports.
 
 Native Android uses the Expo template’s Gradle 9.4.1 and its own supported JDK, selected in `apps/android/native-toolchain.json`. User-requested local reuse accepts the installed Oracle 21.0.2; CI remains pinned to Oracle 26.0.2.1. Backend Java remains 27 via `.java-version`. Do not force the backend runtime onto Android by upgrading Gradle/Kotlin independently of Expo. See [native setup](docs/android.md#install-the-android-build-jdk-once-on-windows); Windows native lint/unit-test task/debug build passed with local Java 21.0.2; native fault and hosted CI are user-confirmed passed; custom-native device acceptance remains deferred to P57.
 

@@ -43,3 +43,89 @@ export function isHealthResponse(value: unknown): value is HealthResponse {
     value.status === 'UP'
   );
 }
+
+export interface Profile {
+  readonly id: string;
+  readonly phone: string;
+  readonly version: number;
+}
+
+export interface Challenge {
+  readonly id: string;
+  readonly expiresAt: number;
+  readonly retryAt: number;
+}
+
+export interface SessionView {
+  readonly id: string;
+  readonly current: boolean;
+  readonly createdAt: number;
+  readonly lastUsedAt: number;
+  readonly expiresAt: number;
+}
+
+export interface SessionPage {
+  readonly items: readonly SessionView[];
+  readonly page: number;
+  readonly size: number;
+  readonly total: number;
+}
+
+function object(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function uuid(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      value,
+    )
+  );
+}
+
+function integer(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+export function isProfile(value: unknown): value is Profile {
+  return (
+    object(value) &&
+    uuid(value.id) &&
+    typeof value.phone === 'string' &&
+    /^\+[1-9][0-9]{7,14}$/.test(value.phone) &&
+    integer(value.version)
+  );
+}
+
+export function isChallenge(value: unknown): value is Challenge {
+  return (
+    object(value) &&
+    uuid(value.id) &&
+    integer(value.expiresAt) &&
+    integer(value.retryAt)
+  );
+}
+
+export function isSessionPage(value: unknown): value is SessionPage {
+  return (
+    object(value) &&
+    integer(value.page) &&
+    integer(value.size) &&
+    value.size >= 1 &&
+    value.size <= 100 &&
+    integer(value.total) &&
+    Array.isArray(value.items) &&
+    value.items.length <= value.size &&
+    value.items.length <= value.total &&
+    value.items.every(
+      (item: unknown) =>
+        object(item) &&
+        uuid(item.id) &&
+        typeof item.current === 'boolean' &&
+        integer(item.createdAt) &&
+        integer(item.lastUsedAt) &&
+        integer(item.expiresAt),
+    )
+  );
+}

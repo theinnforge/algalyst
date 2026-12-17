@@ -80,14 +80,14 @@ Defaults work without creating an environment file. If overrides are needed and 
 Copy-Item .env.example .env
 ```
 
-| Variable         | Default                 | Consumer                               |
-| ---------------- | ----------------------- | -------------------------------------- |
-| `JAVA_HOME`      | Java available on PATH  | Maven Wrapper; selects the JDK         |
-| `SERVER_ADDRESS` | `127.0.0.1`             | Spring process environment             |
-| `SERVER_PORT`    | `8080`                  | Spring process environment             |
-| `BACKEND_URL`    | `http://127.0.0.1:8080` | Vite server environment or root `.env` |
-| `WEB_URL`        | `http://127.0.0.1:5173` | Web smoke script process environment   |
-| `APP_ENV`        | `development` | Expo app config; development/test/production selection |
+| Variable          | Default                 | Consumer                                                                                           |
+| ----------------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `JAVA_HOME`       | Java available on PATH  | Maven Wrapper; selects the JDK                                                                     |
+| `SERVER_ADDRESS`  | `127.0.0.1`             | Spring process environment                                                                         |
+| `SERVER_PORT`     | `8080`                  | Spring process environment                                                                         |
+| `BACKEND_URL`     | `http://127.0.0.1:8080` | Vite server environment or root `.env`                                                             |
+| `WEB_URL`         | `http://127.0.0.1:5173` | Web smoke script process environment                                                               |
+| `APP_ENV`         | `development`           | Expo app config; development/test/production selection                                             |
 | `ANDROID_API_URL` | `http://127.0.0.1:8080` | Expo app config; set the PC Wi-Fi origin in `apps/android/.env.development.local` for phone access |
 
 Expo loads `apps/android/.env.development.local` automatically for development. It is Git-ignored and stores the local PC address; restart Metro after changing it. Shell variables override file values. These values become public app configuration, so do not store secrets in them.
@@ -95,6 +95,8 @@ Expo loads `apps/android/.env.development.local` automatically for development. 
 Spring does not load the root `.env` file: set its variables in the backend terminal. Vite reads `BACKEND_URL` on its server; restart Vite after changing it. Variables set in one PowerShell terminal do not automatically appear in another. Never put secrets in `VITE_` variables, which are exposed to the browser.
 
 ## Run the backend and web app
+
+P04 adds [OTP login and account-security setup](authentication.md). For its synthetic web preview, use the explicit loopback-only `local` backend profile and fixture phones documented there; the default delivery adapter is disabled.
 
 Open separate PowerShell terminals, each in the repository root. Keep the two application terminals running.
 
@@ -197,7 +199,7 @@ py -3 scripts/smoke-infra.py
 
 | Check                | Passing result                                                                              |
 | -------------------- | ------------------------------------------------------------------------------------------- |
-| `npm.cmd run check`  | Formatting, lint, workspace type checks/builds and all configured tests pass                 |
+| `npm.cmd run check`  | Formatting, lint, workspace type checks/builds and all configured tests pass                |
 | Backend `verify`     | Formatting, static analysis, compilation, HTTP tests and packaging end with `BUILD SUCCESS` |
 | `smoke:web`          | `Web entry point and Vite → backend health smoke passed.`                                   |
 | Infrastructure smoke | `PostgreSQL, MongoDB, and private S3 data survived container recreation.`                   |
@@ -289,3 +291,9 @@ The versions below record the initial selection checked on 2026-12-05. Active ma
 ## Expo Android foundation
 
 For daily QR preview and phone/backend connectivity, start with [Run Expo Go on your phone](#run-expo-go-on-your-phone). Use the [Android setup guide](android.md) for P02 prerequisites, bootstrap lockfile generation, checks, USB/device and emulator startup, environment isolation and pending verification. The root `npm run check` now includes Android TypeScript, JavaScript export and unit tests; native builds run separately with `npm run check:android:native`. P02 is partial until clean dependency installation, native builds/CI and a real device journey pass.
+
+### CI repository-download recovery
+
+CI caches Maven wrapper/distribution downloads and Android Gradle artifacts. Integration runs after backend so it can reuse the saved Maven caches. `node scripts/retry-build.mjs <command> [arguments...]` is the Linux CI command wrapper: recognized repository failures get at most three attempts, waiting 30 then 60 seconds. With `--gradle` before the command, a retry refreshes Gradle dependency metadata via the native runner; ordinary builds retain the normal cache behavior. Compilation and test failures stop immediately. The runner's regression tests run as part of `npm test`.
+
+A continuing Maven Central throttle or unavailable artifact still fails CI after the bounded attempts. Do not change Kotlin/Java versions or disable tests to hide repository-access failures. Preserve the final resolution error and rerun after repository access recovers. The web formatting fault gate appends an unformatted export in a disposable copy; it no longer depends on a particular application state string.

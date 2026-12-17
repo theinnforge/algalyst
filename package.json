@@ -20,7 +20,7 @@
     "lint": "oxlint --deny-warnings apps/web apps/android packages/shared scripts",
     "typecheck": "npm run typecheck --workspaces",
     "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces",
+    "test": "node scripts/retry-build.test.mjs && npm run test --workspaces",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm test",
     "versions:check": "node scripts/check-latest.mjs",
     "smoke:web": "node scripts/smoke-web.mjs",
