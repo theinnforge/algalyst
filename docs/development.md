@@ -39,9 +39,9 @@ git clone "YOUR_REPOSITORY_URL" algalyst
 cd algalyst
 npm.cmd ping
 npm.cmd ci
-.\apps\backend\mvnw.cmd --version
+.\services\identity-service\mvnw.cmd --version
 py -3 scripts/prepare-postgres.py
-.\apps\backend\mvnw.cmd --batch-mode verify
+.\services\identity-service\mvnw.cmd --batch-mode verify
 npm.cmd run check
 ```
 
@@ -103,7 +103,7 @@ Open separate PowerShell terminals, each in the repository root. Keep the two ap
 Backend terminal:
 
 ```powershell
-.\apps\backend\mvnw.cmd spring-boot:run
+.\services\identity-service\mvnw.cmd spring-boot:run
 ```
 
 Web terminal:
@@ -150,7 +150,7 @@ Open two PowerShell terminals in the repository root and keep both running.
 
 ```powershell
 $env:SERVER_ADDRESS = '0.0.0.0'
-.\apps\backend\mvnw.cmd spring-boot:run
+.\services\identity-service\mvnw.cmd spring-boot:run
 ```
 
 The server normally binds only to loopback. This explicit local-development setting lets the phone reach it over the network; set it again when opening a new backend terminal. Spring does not read the Expo environment file. If Windows prompts, allow Java on **Private networks**.
@@ -179,7 +179,7 @@ This journey passed on the user's physical phone through Expo Go:
 
 1. With the app connected, stop the backend with **Ctrl+C** in Terminal 1. Leave Metro running.
 2. Open Expo Go's developer menu (shake the device) and select **Reload**. Expect **Unable to connect. Please try again.** after the request timeout. The connected screen does not poll automatically.
-3. In the same backend terminal, rerun `.\apps\backend\mvnw.cmd spring-boot:run`. Its `SERVER_ADDRESS` setting remains available in that PowerShell session.
+3. In the same backend terminal, rerun `.\services\identity-service\mvnw.cmd spring-boot:run`. Its `SERVER_ADDRESS` setting remains available in that PowerShell session.
 4. Tap **Try again** in the app. Expect **Connected to Algalyst.**
 
 Stop Expo/backend with Ctrl+C in their respective terminals when finished. Starting them again uses the same saved Expo endpoint. No dependency reinstall, USB connection or native build is needed for this QR workflow.
@@ -192,7 +192,7 @@ Run these in a third terminal at the repository root:
 
 ```powershell
 npm.cmd run check
-.\apps\backend\mvnw.cmd --batch-mode verify
+.\services\identity-service\mvnw.cmd --batch-mode verify
 npm.cmd run smoke:web
 py -3 scripts/smoke-infra.py
 ```
@@ -216,8 +216,8 @@ Use a separate checkout and dependency installation per operating system. Do not
 | --------------------------------------------- | ----------------------------------------- |
 | `npm.cmd ci`                                  | `npm ci`                                  |
 | `npm.cmd run check`                           | `npm run check`                           |
-| `.\apps\backend\mvnw.cmd --batch-mode verify` | `./apps/backend/mvnw --batch-mode verify` |
-| `.\apps\backend\mvnw.cmd spring-boot:run`     | `./apps/backend/mvnw spring-boot:run`     |
+| `.\services\identity-service\mvnw.cmd --batch-mode verify` | `./services/identity-service/mvnw --batch-mode verify` |
+| `.\services\identity-service\mvnw.cmd spring-boot:run`     | `./services/identity-service/mvnw spring-boot:run`     |
 | `npm.cmd run dev`                             | `npm run dev`                             |
 | `npm.cmd run dev:android`                     | `npm run dev:android`                     |
 | `npm.cmd run smoke:web`                       | `npm run smoke:web`                       |
@@ -255,7 +255,7 @@ Start them again with the infrastructure commands above. `docker compose down --
 
 ## Formatting, dependency changes and Git hygiene
 
-Use `npm.cmd run format` for web/Android/shared/config formatting. For Java formatting use `.\apps\backend\mvnw.cmd spotless:apply`, then rerun backend verification.
+Use `npm.cmd run format` for web/Android/shared/config formatting. For Java formatting use `.\services\identity-service\mvnw.cmd spotless:apply`, then rerun backend verification.
 
 Fresh setup uses the checked-in pins and lockfile. When intentionally introducing or updating a dependency, select the latest stable compatible release, including non-LTS releases; exclude previews and floating image tags. Verify upstream releases, update exact pins/lockfiles and rerun affected checks. `npm.cmd run versions:check` checks direct npm dependencies against current registry tags; it is a maintenance check, not a prerequisite that changes a clean install. Spring-managed dependencies follow the selected BOM; surface compatibility conflicts instead of forcing unverified overrides.
 
@@ -282,10 +282,10 @@ The versions below record the initial selection checked on 2026-12-05. Active ma
 | PostgreSQL / MongoDB                 | 19.0 / 8.3.17    | [PostgreSQL](https://www.postgresql.org/support/versioning/), [MongoDB](https://www.mongodb.com/docs/manual/release-notes/8.3/)                                                |
 | Local S3 storage                     | SeaweedFS 4.56   | [Release](https://github.com/seaweedfs/seaweedfs/releases/tag/4.56)                                                                                                            |
 
-- `apps/backend`: one Spring Boot process. New business modules belong under `com.algalyst` and collaborate through explicit interfaces, without accessing each other's persistence internals. Only the health module exists now; domain schemas, Flyway and database adapters arrive in P03.
+- `services/identity-service`: one Spring Boot process. New business modules belong under `com.algalyst` and collaborate through explicit interfaces, without accessing each other's persistence internals. Only the health module exists now; domain schemas, Flyway and database adapters arrive in P03.
 - `apps/web`: platform UI and an API adapter; components do not embed network requests. Web and Android keep separate UI components.
 - `packages/shared`: platform-independent API types and validation. Source exports are consumed by Vite and Expo/React Native; `build` also checks declaration emission. No DOM, React or Node dependency belongs here.
-- [OpenAPI](../apps/backend/openapi.yaml) and `HealthResponse` in the shared package describe the same public health contract. Keep both aligned as APIs arrive.
+- [OpenAPI](../services/identity-service/openapi.yaml) and `HealthResponse` in the shared package describe the same public health contract. Keep both aligned as APIs arrive.
 - `compose.yaml` and `infra/local`: synthetic local infrastructure, not staging or production configuration. Only database and S3 client ports are published, all on loopback. SeaweedFS's internal services are not published; its data and filer metadata both persist in the named object volume.
 
 ## Expo Android foundation

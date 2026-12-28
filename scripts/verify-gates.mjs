@@ -40,6 +40,7 @@ function run(command, cwd, expectedSuccess) {
 try {
   for (const path of [
     'apps',
+    'services',
     'packages',
     'scripts',
     'infra',
@@ -66,7 +67,7 @@ try {
     join(scratch, 'node_modules'),
     windows ? 'junction' : 'dir',
   );
-  const cwd = backend ? join(scratch, 'apps/backend') : scratch;
+  const cwd = backend ? join(scratch, 'services/identity-service') : scratch;
   console.log(
     `Verifying the ${backend ? 'backend' : 'web/shared'} baseline...`,
   );
@@ -80,13 +81,13 @@ try {
     ? [
         [
           'Java formatting',
-          'src/main/java/com/algalyst/AlgalystApplication.java',
+          'src/main/java/com/algalyst/IdentityServiceApplication.java',
           (s) => s.replace('public class', 'public  class'),
           `${maven} --batch-mode spotless:check`,
         ],
         [
           'Java static analysis',
-          'src/main/java/com/algalyst/AlgalystApplication.java',
+          'src/main/java/com/algalyst/IdentityServiceApplication.java',
           (s) =>
             s.replace(
               'import org.springframework.boot.SpringApplication;',
@@ -96,7 +97,7 @@ try {
         ],
         [
           'Java compilation',
-          'src/main/java/com/algalyst/AlgalystApplication.java',
+          'src/main/java/com/algalyst/IdentityServiceApplication.java',
           (s) => s.replace('SpringApplication.run', 'MissingApplication.run'),
           `${maven} --batch-mode compiler:compile`,
         ],

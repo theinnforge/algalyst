@@ -18,7 +18,8 @@ def main():
             "docker", "compose", "exec", "-T", "postgres", "psql",
             "-v", "ON_ERROR_STOP=1", "-U", "algalyst_local", "-d", "algalyst_dev",
         ],
-        input=(ROOT / "infra/local/postgres-roles.sql").read_bytes(),
+        input=(ROOT / "infra/local/postgres-roles.sql").read_bytes() + b"\n"
+        + (ROOT / "infra/local/business.sql").read_bytes(),
         cwd=ROOT,
         check=True,
         timeout=60,

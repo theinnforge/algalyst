@@ -1,6 +1,6 @@
 # Authentication and account security
 
-[Development setup](development.md) · [P04 brief](implementation/phases/P04.md) · [OpenAPI](../apps/backend/openapi.yaml)
+[Development setup](development.md) · [P04 brief](implementation/phases/P04.md) · [OpenAPI](../services/identity-service/openapi.yaml)
 
 P04 adds phone OTP login, current-user profile, session renewal/logout, session listing/revocation and verified phone changes on web. Memberships, property selection and business permissions remain P06; Android authentication remains deferred with P05. The user chose deterministic local delivery for this phase. No real messages are sent; provider configuration and real delivery verification remain release requirements.
 
@@ -10,12 +10,12 @@ From the repository root in Windows PowerShell, using the pinned Java/Node versi
 
 ```powershell
 py -3 scripts/prepare-postgres.py
-.\apps\backend\mvnw.cmd --batch-mode spotless:apply verify
+.\services\identity-service\mvnw.cmd --batch-mode spotless:apply verify
 node scripts/verify-gates.mjs --backend
 npm.cmd run check
 ```
 
-On Linux/macOS use `python3`, `./apps/backend/mvnw` and `npm`. The Java tests require real PostgreSQL, create unique synthetic schemas and remove only their own schemas. P03's foundational fixture explicitly stays on V2; P04's suite tests both clean V3 installation and V2→V3 upgrade. Actual-application tests migrate the full current schema. No database check is skipped in favor of an in-memory substitute.
+On Linux/macOS use `python3`, `./services/identity-service/mvnw` and `npm`. The Java tests require real PostgreSQL, create unique synthetic schemas and remove only their own schemas. P03's foundational fixture explicitly stays on V2; P04's suite tests both clean V3 installation and V2→V3 upgrade. Actual-application tests migrate the full current schema. No database check is skipped in favor of an in-memory substitute.
 
 ## Preview the web login locally
 
@@ -23,7 +23,7 @@ Stop any previous backend process, then use a dedicated backend terminal with lo
 
 ```powershell
 $env:SERVER_ADDRESS = "127.0.0.1"
-.\apps\backend\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+.\services\identity-service\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
 In a second terminal:

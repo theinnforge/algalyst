@@ -10,13 +10,13 @@ From the repository root with the pinned Java/Node toolchains and Docker Desktop
 
 ```powershell
 py -3 scripts/prepare-postgres.py
-.\apps\backend\mvnw.cmd --batch-mode spotless:apply
-.\apps\backend\mvnw.cmd --batch-mode verify
+.\services\identity-service\mvnw.cmd --batch-mode spotless:apply
+.\services\identity-service\mvnw.cmd --batch-mode verify
 node scripts/verify-gates.mjs --backend
 npm.cmd run check
 ```
 
-On Linux/macOS use `python3`, `./apps/backend/mvnw`, and `npm`. Formatting is an explicit working-tree operation; `verify` and CI check formatting without rewriting it. Bootstrap handles both existing P01/P02 volumes and fresh containers; it never deletes volumes. All fixture credentials in that script are synthetic and restricted to localhost development/CI. It must not target a deployed database.
+On Linux/macOS use `python3`, `./services/identity-service/mvnw`, and `npm`. Formatting is an explicit working-tree operation; `verify` and CI check formatting without rewriting it. Bootstrap handles both existing P01/P02 volumes and fresh containers; it never deletes volumes. All fixture credentials in that script are synthetic and restricted to localhost development/CI. It must not target a deployed database.
 
 The PostgreSQL tests are mandatory in Maven's normal test phase. They create unique `p03_test_*` schemas, migrate them as `algalyst_migrator`, execute business transactions as `algalyst_app`, then drop only their own schemas. No H2 replacement, database-unavailable skip, production fixture or permanent test business table exists. `P03_TEST_DATABASE_URL` may select a separate synthetic database using those same local fixture roles; omit `currentSchema` from that URL. A missing database fails the suite.
 

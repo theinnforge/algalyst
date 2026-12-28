@@ -4,7 +4,7 @@ Read for changes to boundaries, dependencies, APIs, or storage. The authoritativ
 
 ## Boundaries
 
-- Keep the Spring Boot backend a modular monolith. Group code by the plan's business modules and separate responsibilities within each module; do not begin with microservices or a large global service layer.
+- Identity runs independently in services/identity-service. Keep unrelated business logic out of that service. Group remaining backend code by business module and preserve transactional boundaries.
 - Request handlers translate and validate transport input, invoke application operations, and map responses. Application operations coordinate use cases and transactions; domain code owns business rules; persistence and provider adapters handle infrastructure.
 - Modules collaborate through explicit interfaces. Avoid reaching into another module's persistence internals or introducing circular dependencies.
 - Keep abstractions proportional to the problem. Do not require an interface, factory, or generic base class for every implementation.

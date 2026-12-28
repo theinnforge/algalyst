@@ -72,7 +72,7 @@ javac -version
 $env:JAVA_HOME
 where.exe java
 where.exe javac
-.\apps\backend\mvnw.cmd --version
+.\services\identity-service\mvnw.cmd --version
 ```
 
 Install/select the JDK pinned in `.java-version`, currently 27.0.1.1. Set `JAVA_HOME` to its actual installation directory. The following path is an example; replace it with your installed JDK directory:
@@ -80,8 +80,8 @@ Install/select the JDK pinned in `.java-version`, currently 27.0.1.1. Set `JAVA_
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-27"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
-.\apps\backend\mvnw.cmd --version
-.\apps\backend\mvnw.cmd --batch-mode verify
+.\services\identity-service\mvnw.cmd --version
+.\services\identity-service\mvnw.cmd --batch-mode verify
 ```
 
 Confirm Maven reports Java 27 before rebuilding. These assignments apply only to this terminal. To persist them, update your Windows user environment variables and reopen terminals. Keep `JAVA_HOME` and PATH consistent. Do not lower the project's release target merely to accommodate an older local JDK.
@@ -104,9 +104,9 @@ For unrelated formatting violations:
 
 ```powershell
 npm.cmd run format
-.\apps\backend\mvnw.cmd spotless:apply
+.\services\identity-service\mvnw.cmd spotless:apply
 npm.cmd run check
-.\apps\backend\mvnw.cmd --batch-mode verify
+.\services\identity-service\mvnw.cmd --batch-mode verify
 ```
 
 Only apply the formatter for the failing project and review its changes. A genuine lint/type error still requires a code fix; formatting alone does not resolve it.
@@ -188,10 +188,10 @@ Potential CI-only failures should be diagnosed using the exact failing job/step 
 
 The deliberate-failure scripts now select Windows or POSIX launchers and require a passing baseline. Windows uses a directory junction for the temporary dependency link. Use `npm.cmd run verify:gates` and `node scripts/verify-gates.mjs --backend` from PowerShell, or the corresponding npm command on Linux/macOS. Their expected-failure handling accepts normal nonzero exit codes, including TypeScript's code 2. A spawn failure or a failed baseline is not a successful demonstration. The user supplied passing real Windows web/shared and backend gate transcripts. user subsequently reported GitHub Linux CI passed; prior controlled checks alone were not a replacement for those real runs. These verification commands do not require Spring Boot or Vite to stay running.
 
-If a future formatter input directory is added, ensure it is included in the gate's disposable-copy scope. If Linux reports `Permission denied` for `./apps/backend/mvnw`, ensure the executable bit is committed. After adding the wrapper to Git, this records the executable bit even from a Windows checkout:
+If a future formatter input directory is added, ensure it is included in the gate's disposable-copy scope. If Linux reports `Permission denied` for `./services/identity-service/mvnw`, ensure the executable bit is committed. After adding the wrapper to Git, this records the executable bit even from a Windows checkout:
 
 ```powershell
-git update-index --chmod=+x apps/backend/mvnw
+git update-index --chmod=+x services/identity-service/mvnw
 ```
 
 Also check exact filename/import casing for Linux-only resolution failures.
@@ -201,8 +201,8 @@ If a backend launch reports an invalid/corrupt cached Wrapper JAR, with Maven st
 Check ignored artifacts before committing:
 
 ```powershell
-git check-ignore -v node_modules apps/web/dist packages/shared/dist apps/backend/target
-git check-ignore -v apps/backend/.mvn/wrapper/maven-wrapper.jar
+git check-ignore -v node_modules apps/web/dist packages/shared/dist services/identity-service/target
+git check-ignore -v services/identity-service/.mvn/wrapper/maven-wrapper.jar
 git status --short
 ```
 
@@ -216,7 +216,7 @@ The bootstrap now removes partial data only when it exists, and reaches explicit
 
 ## GitHub Maven Wrapper download returns HTTP 429
 
-Observed after an earlier successful CI run: `./apps/backend/mvnw --batch-mode verify` stopped with `curl: (22) The requested URL returned error: 429`, before Maven output. The shell launcher downloads the pinned wrapper JAR from Maven Central; the download was rate-limited. This is separate from Java compilation or application test failures.
+Observed after an earlier successful CI run: `./services/identity-service/mvnw --batch-mode verify` stopped with `curl: (22) The requested URL returned error: 429`, before Maven output. The shell launcher downloads the pinned wrapper JAR from Maven Central; the download was rate-limited. This is separate from Java compilation or application test failures.
 
 The Unix launcher now uses curl’s [transient-error retries](https://curl.se/docs/manpage.html#--retry): five retries with exponential backoff, honoring `Retry-After`. A 180-second retry-start budget and a 120-second per-transfer limit bound the download (an in-flight final transfer may extend total time to approximately five minutes). The final JAR is installed only after a successful nonempty download; failed/empty downloads remove the temporary file and fail the job. Existing cached JARs bypass the download. Dependency pins and validation gates remain unchanged.
 

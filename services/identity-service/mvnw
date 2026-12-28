@@ -1,0 +1,31 @@
+#!/bin/sh
+# Bootstrap the official Apache Maven Wrapper 3.3.4; Maven is pinned in properties.
+set -eu
+base=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+java_cmd=java
+if [ -n "${JAVA_HOME:-}" ]; then
+  java_cmd="$JAVA_HOME/bin/java"
+fi
+if ! command -v "$java_cmd" >/dev/null 2>&1; then
+  echo 'Java is unavailable. Install the JDK pinned in .java-version and set JAVA_HOME.' >&2
+  exit 1
+fi
+wrapper="$base/.mvn/wrapper/maven-wrapper.jar"
+if [ ! -s "$wrapper" ]; then
+  wrapper_url=$(sed -n 's/^wrapperUrl=//p' "$base/.mvn/wrapper/maven-wrapper.properties")
+  temporary=$(mktemp "$base/.mvn/wrapper/download.XXXXXX")
+  trap 'rm -f "$temporary"' EXIT HUP INT TERM
+  # Retry transient registry failures (including 429), honoring Retry-After.
+  curl --fail --location --silent --show-error \
+    --connect-timeout 10 --max-time 120 --retry 5 --retry-max-time 180 \
+    "$wrapper_url" -o "$temporary"
+  if [ ! -s "$temporary" ]; then
+    echo 'The Maven Wrapper download was empty.' >&2
+    exit 1
+  fi
+  mv "$temporary" "$wrapper"
+  trap - EXIT HUP INT TERM
+fi
+cd "$base"
+exec "$java_cmd" "-Dmaven.multiModuleProjectDirectory=$base" \
+  -classpath "$wrapper" org.apache.maven.wrapper.MavenWrapperMain "$@"

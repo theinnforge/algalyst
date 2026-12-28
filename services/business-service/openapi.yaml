@@ -1,0 +1,116 @@
+openapi: 3.2.0
+info:
+  title: Algalyst Business Service API
+  version: 0.1.0
+paths:
+  /api/v1/health:
+    get:
+      operationId: getBusinessHealth
+      summary: Business process liveness
+      security: []
+      responses:
+        '200':
+          description: Process is up
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    const: UP
+  /api/v1/platform/businesses:
+    post:
+      operationId: onboardBusiness
+      summary: Enroll a business, first property and active owner as a platform administrator
+      security:
+        - Access: []
+          Csrf: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Reuse this UUID only for an identical retry by the same actor.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Enrollment' }
+      responses:
+        '201':
+          description: Created or replayed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Summary' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/v1/platform/businesses/{id}:
+    get:
+      operationId: getBusinessEnrollment
+      summary: Read onboarding metadata as a platform administrator
+      security:
+        - Access: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Business and first property
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Summary' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    Access: { type: apiKey, in: cookie, name: __Host-algalyst-access }
+    Csrf:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+      description: Must match the identity CSRF cookie.
+  schemas:
+    Enrollment:
+      type: object
+      additionalProperties: false
+      required:
+        [businessName, propertyName, registrationSlug, timeZone, ownerId]
+      properties:
+        businessName: { type: string, minLength: 1, maxLength: 120 }
+        propertyName: { type: string, minLength: 1, maxLength: 120 }
+        registrationSlug:
+          { type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$', maxLength: 64 }
+        timeZone: { type: string, maxLength: 64, description: IANA zone ID }
+        ownerId: { type: string, format: uuid }
+    Summary:
+      type: object
+      required: [id, propertyId, enrolledAt, enrollment]
+      properties:
+        id: { type: string, format: uuid }
+        propertyId: { type: string, format: uuid }
+        enrolledAt:
+          { type: integer, format: int64, description: Unix epoch milliseconds }
+        enrollment: { $ref: '#/components/schemas/Enrollment' }
+  responses:
+    Error:
+      description: Invalid request, missing session, denied access, unavailable record, conflict or identity outage
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, message, requestId, timestamp]
+            properties:
+              code: { type: string }
+              message: { type: string }
+              requestId: { type: string }
+              timestamp: { type: integer, format: int64 }
