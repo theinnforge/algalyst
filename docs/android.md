@@ -20,7 +20,7 @@ To connect to your local backend over Wi-Fi, first find your PC's Wi-Fi **IPv4 A
 
 ```powershell
 $env:SERVER_ADDRESS = '0.0.0.0'
-.\apps\backend\mvnw.cmd spring-boot:run
+.\services\identity-service\mvnw.cmd spring-boot:run
 ```
 
 In the Expo terminal, set the backend origin before starting Metro:
@@ -234,7 +234,7 @@ Keep the working development backend on port 8080 running. This is a temporary v
    ```powershell
    $env:SERVER_ADDRESS = '0.0.0.0'
    $env:SERVER_PORT = '9080'
-   .\apps\backend\mvnw.cmd spring-boot:run
+   .\services\identity-service\mvnw.cmd spring-boot:run
    ```
 
 4. Tap **Try again** in the app. Expect **Connected to Algalyst.** Stop only the test backend and repeat the app reload; expect failure while development remains running. This establishes which endpoint serves the app.

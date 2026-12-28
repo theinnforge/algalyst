@@ -23,7 +23,7 @@ const cache = join(scratch, '.mvn', 'wrapper');
 const jar = join(cache, 'maven-wrapper.jar');
 const temporary = `${jar}.download`;
 const propertiesPath = join(cache, 'maven-wrapper.properties');
-const source = new URL('../apps/backend/', import.meta.url);
+const source = new URL('../services/identity-service/', import.meta.url);
 
 async function exists(path) {
   try {

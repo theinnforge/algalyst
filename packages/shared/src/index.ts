@@ -129,3 +129,18 @@ export function isSessionPage(value: unknown): value is SessionPage {
     )
   );
 }
+
+export interface BusinessEnrollment {
+  readonly businessName: string;
+  readonly propertyName: string;
+  readonly registrationSlug: string;
+  readonly timeZone: string;
+  readonly ownerId: string;
+}
+
+export interface BusinessSummary {
+  readonly id: string;
+  readonly propertyId: string;
+  readonly enrolledAt: number;
+  readonly enrollment: BusinessEnrollment;
+}

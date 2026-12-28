@@ -978,7 +978,7 @@ Use a preview-and-confirm import process with row-level errors and duplicate det
 
 - React with TypeScript for responsive web.
 - React Native with TypeScript for Android, using Expo development builds and Continuous Native Generation (agreed 2026-12-06). P02 owns setup; subsequent feature implementation follows the backend/web-first sequence in the implementation roadmap.
-- Spring Boot modular monolith.
+- Spring Boot monorepo with [identity-service](services/identity-service/README.md) as the first independently runnable service (2026-12-29).
 - Java 27 as the current backend implementation baseline, following the latest-stable version policy agreed on 2026-12-05; exact patch versions are recorded with the toolchain. Android’s native build JDK follows the compatible pinned Expo toolchain separately.
 - PostgreSQL for transactional records.
 - MongoDB for published flexible content documents.
@@ -1007,7 +1007,7 @@ Use a preview-and-confirm import process with row-level errors and duplicate det
 14. Reporting/import/export.
 15. Audit and archival.
 
-Avoid microservices initially. Run scheduled jobs and outbox processing within the application, with database locking so additional application instances can be introduced safely.
+Identity owns authentication, sessions and its local audit records. The business service uses Spring RestClient for centralized session authentication. Each service owns a separate PostgreSQL database on the same initial server. Defer other splits until agreed. Run scheduled jobs and outbox processing within the application, with database locking so additional application instances can be introduced safely.
 
 ### Shared client code
 

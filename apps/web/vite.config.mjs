@@ -10,6 +10,10 @@ export default defineConfig(({ mode }) => {
     '',
   );
   const proxy = {
+    '^/api/v1/platform/businesses(?:/|\\?|$)': {
+      target: env.BUSINESS_URL || 'http://127.0.0.1:8081',
+      changeOrigin: true,
+    },
     '/api': {
       target: env.BACKEND_URL || 'http://127.0.0.1:8080',
       changeOrigin: true,

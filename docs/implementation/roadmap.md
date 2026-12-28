@@ -1,8 +1,10 @@
 # Implementation roadmap
 
+[Architecture and feature plan](architecture.md) · [API tracking sheet](api-plan.csv)
+
 [Execution contract](README.md#execution-contract) · [Current status](status.md) · [Requirement coverage](coverage.md)
 
-P01–P03 are **complete**; P04 is **partial, verification pending**. Later phases retain their row states. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
+P01–P03 are **complete**; P04 is **partial, verification pending**. [P06-01](reports/P06.md) is implemented by exception. P06 remains partial with 13 business APIs planned. Follow the rows in order; each phase depends on the immediately preceding phase. Web/Android entries are distinct phases. Completion requires the phase’s acceptance criteria and actual evidence, not a checked roadmap row. Unfinished rows link to briefs; completed rows and their prerequisite references link to preserved completion reports after brief cleanup.
 
 External readiness is tracked in [status](status.md#external-dependencies) from the foundation milestone. Live approvals must be obtained before their applicable gates; no production action is implied by this roadmap.
 
@@ -25,7 +27,7 @@ Then P57 → P58 → P59 → P60. Backend/web completion at P55 is not cross-pla
 | [P03](reports/P03.md) | Persistence, API and audit foundations | [P02](reports/P02.md) | complete | [Completion report](reports/P03.md) |
 | [P04](phases/P04.md) | OTP identity and sessions — backend and web | [P03](reports/P03.md) | partial | [Current report](reports/P04.md) |
 | [P05](phases/P05.md) | OTP identity and sessions — Android | [P55](phases/P55.md) | deferred | — |
-| [P06](phases/P06.md) | Onboarding, memberships and authorization — backend and web | [P04](phases/P04.md) | not started | — |
+| [P06](phases/P06.md) | Onboarding, memberships and authorization — backend and web | [P04](phases/P04.md) | partial, onboarding APIs | [Current report](reports/P06.md) |
 | [P07](phases/P07.md) | Onboarding, memberships and authorization — Android | [P05](phases/P05.md) | deferred | — |
 | [P08](phases/P08.md) | Trial and property-expiry enforcement — backend and web | [P06](phases/P06.md) | not started | — |
 | [P09](phases/P09.md) | Trial and property-expiry enforcement — Android | [P07](phases/P07.md) | deferred | — |

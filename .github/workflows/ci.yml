@@ -53,10 +53,11 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: |
-            apps/backend/.mvn/wrapper/maven-wrapper.jar
+            services/identity-service/.mvn/wrapper/maven-wrapper.jar
             ~/.m2/wrapper/dists
-          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('apps/backend/.mvn/wrapper/maven-wrapper.properties') }}
-      - run: node scripts/retry-build.mjs ./apps/backend/mvnw --batch-mode verify
+          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('services/identity-service/.mvn/wrapper/maven-wrapper.properties') }}
+      - run: node scripts/retry-build.mjs ./services/identity-service/mvnw --batch-mode verify
+      - run: node scripts/retry-build.mjs ./services/business-service/mvnw --batch-mode verify
       - run: node scripts/verify-gates.mjs --backend
 
   android:
@@ -151,15 +152,15 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: |
-            apps/backend/.mvn/wrapper/maven-wrapper.jar
+            services/identity-service/.mvn/wrapper/maven-wrapper.jar
             ~/.m2/wrapper/dists
-          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('apps/backend/.mvn/wrapper/maven-wrapper.properties') }}
-      - run: node scripts/retry-build.mjs ./apps/backend/mvnw --batch-mode verify
+          key: ${{ runner.os }}-maven-bootstrap-${{ hashFiles('services/identity-service/.mvn/wrapper/maven-wrapper.properties') }}
+      - run: node scripts/retry-build.mjs ./services/identity-service/mvnw --batch-mode verify
       - name: Start backend and Vite, then verify the proxy
         shell: bash
         run: |
           set -euo pipefail
-          java -jar apps/backend/target/algalyst-0.1.0-SNAPSHOT.jar > /tmp/algalyst-backend.log 2>&1 &
+          java -jar services/identity-service/target/identity-service-0.1.0-SNAPSHOT.jar > /tmp/algalyst-backend.log 2>&1 &
           backend_pid=$!
           npm run dev > /tmp/algalyst-web.log 2>&1 &
           web_pid=$!
